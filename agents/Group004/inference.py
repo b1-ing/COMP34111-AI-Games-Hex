@@ -1,139 +1,169 @@
-# missing mcts import waitng on code
 
+# might implement cache for already evaluated board states that mcts sends
 
-# what im doing is passing game state into neural network -> having the pre trained neural network find the most promising moves and stuff using policy and stuff -> passing that to mcts -> mcts returns selected move to me which i apply to hex and update game
-
+import numpy as np
 import torch
-
 from src.Colour import Colour
 
+N = 11
+
 def colour_id(c):
-    """None / Colour / int -> 0, 1 (RED) or 2 (BLUE). Ints pass through unchanged."""
     if c is None:
-        return EMPTY
+        return 0
     if isinstance(c, Colour):
-        return c.value + 1          # Colour.RED = 0, Colour.BLUE = 1
+        return c.value + 1
     return int(c)
 
+
 def board_array(board):
-    """game.board (rows of None / Colour) -> (n, n) int8 array of 0 / 1 / 2."""
     if isinstance(board, np.ndarray):
         return board.astype(np.int8, copy=False)
-    return np.array([[colour_id(cell) for cell in row] for row in board], dtype=np.int8)
+
+    return np.array([
+        [colour_id(cell) for cell in row]
+        for row in board
+    ], dtype=np.int8)
 
 
-# Convert board into tensor for neural network
-def encode_board(game):
-    board = torch.tensor([
-        [0 if cell is None else cell.value + 1 for cell in row]
-        for row in game.board
-    ])
+def encode_board(game,board):
 
-    player = game.current_player.value + 1
+    player = colour_id(game.current_player)
     opponent = 3 - player
+
+    if player == 2:
+        board = board.T
+
+    player_board = (board == player).astype(np.float32)
+    opponent_board = (board == opponent).astype(np.float32)
+    edge_board = np.ones((N, N), dtype=np.float32)
+
+    edge_board[0, :] = 0
+    edge_board[-1, :] = 0
+    edge_board[:, 0] = 0
+    edge_board[:, -1] = 0
+
+    return np.stack([player_board, opponent_board, edge_board])
+
+
+def get_legal_mask(game,board):
 
     if game.current_player == Colour.BLUE:
         board = board.T
 
-    player_board = (board == player).float()
-    opponent_board = (board == opponent).float()
-    swap_board = torch.full(
-        (11, 11), float(game.swap_available)
-    )
-
-    return torch.stack([player_board, opponent_board, swap_board])
+    return (board == 0).flatten()
 
 
-# Create mask for legal moves
-
-def get_legal_mask(game):
-    mask = torch.tensor([
-        [cell is None for cell in row]
-        for row in game.board
-    ])
-
-    if game.current_player == Colour.BLUE:
-        mask = mask.T
-
-    return mask.flatten()
-
-
-# Get policy and value from neural network
 def predict_batch(games, nnet):
     """
-    For TALIN!!!
+For TALIN!!!
 
-    Called by MCTS to evaluate a batch of unexplored leaf game states.
+Called by MCTS to evaluate a batch of unexplored leaf game states
+using the trained neural network.
 
-    MCTS should collect non-terminal leaf states and pass them
-    as a list of Hex objects. Each object must contain the current
-    board and the player whose turn it is.
+MCTS should collect non-terminal leaf states and pass them as a
+list of Hex objects, along with the neural network (nnet).
 
-    The inference engine encodes each board, combines them into
-    a batch and runs a single neural network forward pass.
-    Illegal moves are masked before returning the probabilities.
+The inference engine:
+    1. Converts each game board into a NumPy array.
+    2. Encodes each board into three channels:
+       - Channel 1: Current player's pieces (1 = occupied, 0 = otherwise).
+       - Channel 2: Opponent's pieces (1 = occupied, 0 = otherwise).
+       - Channel 3: Board boundaries (1 = interior, 0 = edge cells).
+    3. Transposes Blue's board so the neural network always
+       evaluates positions from a top-to-bottom perspective.
+    4. Combines the encoded boards into a single batch.
+    5. Converts the batch into PyTorch tensors and transfers
+       it to the neural network's device (CPU or GPU).
+    6. Runs one neural network forward pass using inference mode.
+    7. Masks illegal moves and applies softmax to obtain probabilities.
+    8. Transposes Blue's policy predictions back to the original
+       board coordinates before returning them.
 
-    Args:
-        games: A list of Hex game state objects.
+Args:
+    games: A list of non-terminal Hex game states to evaluate.
+           Each state contains the board and current player.
 
-    Returns:
-        policies: A tensor of shape (B, 121), where each row contains
-                  the probabilities of playing at each of the 121
-                  board positions for a given game state.
-                  Illegal moves have a probability of 0.
-                  The probability of a move at (row, col) can be
-                  accessed using policies[i][row * 11 + col].
+    nnet: The neural network instance used for inference.
+          The network should already have its weights loaded.
 
-        values: A tensor of shape (B,), where each element represents
-                how favourable the corresponding game state is for
-                the player whose turn it is.
-                +1 means a predicted win.
-                -1 means a predicted loss.
-                 0 means neither player is favoured.
+Returns:
+    policies: NumPy array of shape (B, 121), dtype float32.
+              Each row contains the predicted probabilities
+              for all 121 possible board positions.
 
-    B is the number of game states passed to the inference engine.
-    The predictions are returned in the same order as the input states.
+              Illegal moves have probability 0.
+              Probabilities correspond to the original board coordinates.
 
-    For each game state, MCTS should:
-        1. Use policies[i] to prioritise which moves to explore
-           when expanding the leaf node.
-        2. Use values[i] to update the estimated values of the
-           nodes along the path back to the root, accounting
-           for the alternating player perspectives.
+              To access the probability of a move at (row, col):
 
-    If a game state already has a winner, MCTS should not send
-    it to the inference engine. Instead, it should propagate
-    the actual game result rather than a predicted value.
-    """
+                  policies[i][row * 11 + col]
+
+    values: NumPy array of shape (B,), normally dtype float32.
+            Each value estimates how favourable the position is
+            for the current player:
+
+                +1 = predicted win
+                 0 = neutral position
+                -1 = predicted loss
+
+B represents the number of game states in the batch.
+The predictions are returned in the same order as the input states.
+
+MCTS should:
+    1. Collect unexplored, non-terminal leaf states.
+    2. Call predict_batch(games, nnet).
+    3. Use policies[i] as prior probabilities to guide exploration
+       of possible moves from state i.
+    4. Use values[i] to backpropagate the estimated outcome
+       through the search tree, accounting for alternating
+       player perspectives.
+
+Terminal states should not be passed to this function.
+MCTS should use the actual game result instead.
+
+The swap action is not included in the 121 policy outputs.
+MCTS or the agent must handle swapping separately.
+
+This function does not train the neural network, update its
+weights, run MCTS simulations or select the final move.
+"""
+    if not games:
+        return (
+            np.empty((0, N * N), dtype=np.float32),
+            np.empty((0,), dtype=np.float32)
+        )
     boards = []
     masks = []
 
     for game in games:
         board = board_array(game.board)
-        boards.append(torch.from_numpy(encode(board, game.current_player)))
-        masks.append(get_legal_mask(game))
 
-    x = torch.stack(boards)
-    mask = torch.stack(masks)
+        boards.append(encode_board(game, board))
+        masks.append(get_legal_mask(game, board))
+
+    boards = np.stack(boards)
+    masks = np.stack(masks)
+
+    device = next(nnet.parameters()).device
+
+    x = torch.from_numpy(boards).to(device)
+    mask = torch.from_numpy(masks).to(device)
 
     nnet.eval()
 
-    device = next(nnet.parameters()).device
-    x = x.to(device)
-    mask = mask.to(device)
-
-    with torch.no_grad():
+    with torch.inference_mode():
         logits, values = nnet(x)
-
-        logits = logits.masked_fill(~mask.bool(), float("-inf"))
+        logits = logits.masked_fill(~mask, float("-inf"))
         policies = torch.softmax(logits, dim=1)
 
-    # Convert policies back to original board coordinates
     policies = policies.cpu().numpy()
     values = values.cpu().numpy()
 
     for i, game in enumerate(games):
         if game.current_player == Colour.BLUE:
-            policies[i] = policies[i].reshape(n, n).T.reshape(n * n)
+            policies[i] = policies[i].reshape(N, N).T.reshape(N * N)
 
-    return policies.astype(np.float32), values.astype(np.float32)
+    return policies, values
+
+
+
