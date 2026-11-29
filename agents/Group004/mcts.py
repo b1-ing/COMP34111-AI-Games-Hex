@@ -7,7 +7,8 @@ Each iteration runs four phases:
     select -> expand -> rollout -> backpropagate
 and the move played is the root child with the most visits.
 
-THIS REALLY SHOULD BE IN C++
+note: THIS REALLY SHOULD BE IN C++
+note: consider the swap? - should be fine if game state allows it.
 """
 import math
 import random
@@ -37,7 +38,9 @@ class Node:
 
 
 def ucb(child, c=1.41):
-    """UCB1 score: win rate (exploit) + bonus for rarely visited moves (explore)."""
+    #ucb1 policy (also called bandit rule/UCT)
+    #root 2 is typical value for exploration constant when results returned as [0,1]
+    #todo: choose c!
     exploit = child.W / child.N
     explore = c * math.sqrt(math.log(child.parent.N) / child.N)
     return exploit + explore
@@ -69,6 +72,8 @@ def expand(node, state):
 
 def rollout(state):
     """Play uniformly random moves until someone wins. Returns the winner."""
+    # uniform random is standard baseline for policy beyond the tree.
+    #
     while state.winner is None:
         state.make_move(random.choice(legal_moves(state)))
     return state.winner
