@@ -49,13 +49,13 @@ class NaiveAgent(AgentBase):
 
         return Move(*move)
     
-    # need to tweak still not confirmed
+ 
     def should_swap(self, game, nnet):
         policies, values = predict_batch([game], nnet)
 
         value = values[0].item()
 
-        return value > 0.3
+        return value < -0.3
     
     def convert_board(self, board):
         game = Hex()
