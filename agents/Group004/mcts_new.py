@@ -63,16 +63,17 @@ def evaluate(node, game, nnet):
                 node.children[(r, c)] = Node(policy[r * game.SIZE + c])
     return float(values[0])
 
-def backpropagate(search_path, value, to_play):
+def backpropagate(search_path, value):
     # value is represented differently to pseudocode
     # node stores value for player who moved into it, not player about to play
     # however the research paper suggests -1 to 1 scale...
     # if we have poor search performance (potentially underexploring nodes)
     # it is likely to do with c_init being initialised wrong
     # todo: verify this logic makes sense!
-    for node in search_path:
-        node.value_sum += -value if node.to_play == to_play else value
+    for node in reversed(search_path):
+        node.value_sum += value
         node.visit_count += 1
+        value = -value
 
 def add_exploration_noise(node: Node):
     # ONLY FOR SELF PLAY
@@ -101,9 +102,8 @@ def run_mcts(game, nnet, training=False):
             search_path.append(node)
 
         if scratch_game.winner is not None:
-            node.to_play = Colour.opposite(scratch_game.winner)
-            backpropagate(search_path, 1, scratch_game.winner)
+            backpropagate(search_path, 1)
         else:
             value = evaluate(node, scratch_game, nnet)
-            backpropagate(search_path, value, scratch_game.current_player)
+            backpropagate(search_path, -value)
     return select_action(game, root), root
