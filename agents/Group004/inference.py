@@ -5,7 +5,7 @@ import numpy as np
 import torch
 from src.Colour import Colour
 
-N = 11
+EMPTY, RED_ID, BLUE_ID = 0, 1, 2
 
 def colour_id(c):
     if c is None:
@@ -25,24 +25,29 @@ def board_array(board):
     ], dtype=np.int8)
 
 
-def encode_board(game,board):
+def encode(board, player):
+    board = board_array(board)
+    if isinstance(player, Colour):
+        player = colour_id(player) # whos playing?
 
-    player = colour_id(game.current_player)
-    opponent = 3 - player
+    single = board.ndim == 2
+    if single:
+        board = board[None]
+    player = np.broadcast_to(np.asarray(player, dtype=np.int8), board.shape[:1])
 
-    if player == 2:
-        board = board.T
+    blue = player == BLUE_ID  # one True/False per board
+    board = np.where(blue[:, None, None], np.swapaxes(board, 1, 2), board)  # all the blue boards transposed
 
-    player_board = (board == player).astype(np.float32)
+    p = player[:, None, None]
+    player_board = (board == p).astype(np.float32)
+
+    opponent = 3 - p
     opponent_board = (board == opponent).astype(np.float32)
-    edge_board = np.ones((N, N), dtype=np.float32)
+    edge_board = np.ones_like(player_board)
 
-    edge_board[0, :] = 0
-    edge_board[-1, :] = 0
-    edge_board[:, 0] = 0
-    edge_board[:, -1] = 0
+    x = np.stack([player_board, opponent_board, edge_board], axis=1)
 
-    return np.stack([player_board, opponent_board, edge_board])
+    return x[0] if single else x
 
 
 def get_legal_mask(game,board):
@@ -127,6 +132,8 @@ MCTS or the agent must handle swapping separately.
 This function does not train the neural network, update its
 weights, run MCTS simulations or select the final move.
 """
+    n = nnet.n
+
     if not games:
         return (
             np.empty((0, N * N), dtype=np.float32),
@@ -138,7 +145,7 @@ weights, run MCTS simulations or select the final move.
     for game in games:
         board = board_array(game.board)
 
-        boards.append(encode_board(game, board))
+        boards.append(encode(board, game.current_player))
         masks.append(get_legal_mask(game, board))
 
     boards = np.stack(boards)
@@ -161,7 +168,7 @@ weights, run MCTS simulations or select the final move.
 
     for i, game in enumerate(games):
         if game.current_player == Colour.BLUE:
-            policies[i] = policies[i].reshape(N, N).T.reshape(N * N)
+            policies[i] = policies[i].reshape(n, n).T.reshape(n * n)
 
     return policies, values
 
