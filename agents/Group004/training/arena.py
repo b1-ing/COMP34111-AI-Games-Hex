@@ -7,6 +7,7 @@ from agents.Group004.game_state import Hex
 from agents.Group004.net import HexNet
 from agents.Group004 import mcts_new
 from src.Colour import Colour
+from types import SimpleNamespace
 
 
 def load_net(path, size, channels, blocks):
@@ -20,13 +21,12 @@ def load_net(path, size, channels, blocks):
     """
 
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
-    net = HexNet(n=size, channels=channels, blocks=blocks)
+    net = HexNet(**checkpoint["config"])
     net.load_state_dict(checkpoint["net"])
-    net.eval()
-    return net
+    return net.eval()
 
 
-def play_game(red_net, blue_net, size):
+def play_game(red_net, blue_net, size, sims):
     """Play one game using the Group004 engine, without the swap rule.
 
     RED moves first. Each turn, the current player's network guides MCTS,
@@ -44,6 +44,7 @@ def play_game(red_net, blue_net, size):
     Raises:
         RuntimeError: If MCTS selects a move rejected by the engine.
     """
+    cfg = SimpleNamespace(num_simulations=sims) # mock config
 
     game = Hex(size)
     networks = {
@@ -54,7 +55,7 @@ def play_game(red_net, blue_net, size):
     while game.winner is None:
         net = networks[game.current_player]
         with torch.inference_mode():
-            _, root = mcts_new.run_mcts(game, net, training=False)
+            _, root = mcts_new.run_mcts(cfg, game, net, training=False)
 
         move = max(root.children, key=lambda action: root.children[action].visit_count)
         if not game.make_move(move):
@@ -106,7 +107,7 @@ def main():
         )
 
         colour, moves = play_game(
-            nets[red_index], nets[blue_index], args.size
+            nets[red_index], nets[blue_index], args.size, args.sims
         )
         winner = red_index if colour == Colour.RED else blue_index
         wins[winner] += 1
