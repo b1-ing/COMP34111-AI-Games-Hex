@@ -1,5 +1,7 @@
 from agents.Group004.union_find import UnionFind
 from src.Colour import Colour
+
+RED, BLUE = Colour.RED, Colour.BLUE
 class Hex:
     def __init__(self, size = 11):
         self.SIZE=size
@@ -63,7 +65,7 @@ class Hex:
 
         # check if legal move
         if not self.is_valid_move(cell):
-            return False
+            raise ValueError(f"Illegal move {cell}")
 
         self.number_of_moves+=1
         
