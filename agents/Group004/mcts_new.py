@@ -9,7 +9,7 @@ from agents.Group004.game_state import Hex
 from agents.Group004.inference import predict_batch
 from src.Colour import Colour
 
-# hyperparameters
+# hyperparameters, now lives in config.py
 c_base = 19652
 c_init = 1.25
 NUM_SAMPLING_MOVES = 10
@@ -40,10 +40,10 @@ def ucb_score(parent: Node, child: Node):
     value_score = child.value()
     return prior_score + value_score
 
-def select_action(game: Hex, root):
+def select_action(game: Hex, root, training=False, temp_moves=NUM_SAMPLING_MOVES):
     actions = list(root.children.keys())
     visits = [child.visit_count for child in root.children.values()]
-    if game.number_of_moves < NUM_SAMPLING_MOVES:
+    if training and game.number_of_moves < temp_moves: #picks randomly during the first temp_moves moves of game
         return random.choices(actions, weights=visits)[0]
     return actions[visits.index(max(visits))]
 
@@ -55,13 +55,17 @@ def select_child(node: Node):
 def evaluate(node, game, nnet):
     # no softmax as predict_batch does this
     policies, values = predict_batch([game], nnet)
-    policy = policies[0]
+    expand(node, game, policies[0])
+    return float(values[0])
+
+
+def expand(node, game, policy):
     node.to_play = game.current_player
     for r in range(game.SIZE):
         for c in range(game.SIZE):
             if game.board[r][c] is None:
                 node.children[(r, c)] = Node(policy[r * game.SIZE + c])
-    return float(values[0])
+
 
 def backpropagate(search_path, value):
     # value is represented differently to pseudocode
@@ -70,12 +74,13 @@ def backpropagate(search_path, value):
     # if we have poor search performance (potentially underexploring nodes)
     # it is likely to do with c_init being initialised wrong
     # todo: verify this logic makes sense!
+    # edited to make it independent of player/color
     for node in reversed(search_path):
         node.value_sum += value
         node.visit_count += 1
         value = -value
 
-def add_exploration_noise(node: Node):
+def add_exploration_noise(node: Node, alpha=DIRICHLET_ALPHA, frac=EXPLORATION_FRACTION):
     # ONLY FOR SELF PLAY
     # adds random bias to neural prior for the root note during exploration
     # could use epsilon-greedy but this can make player make terrible moves at critical moments
@@ -83,15 +88,28 @@ def add_exploration_noise(node: Node):
     # https://jonathan-laurent.github.io/AlphaZero.jl/stable/reference/mcts/
 
     children = node.children.values()    # values not keys skips lookup
-    noise = np.random.dirichlet([DIRICHLET_ALPHA] * len(node.children))
+    noise = np.random.dirichlet([alpha] * len(node.children))
     for child, n in zip(children, noise):
-        child.prior = child.prior * (1 - EXPLORATION_FRACTION) + n * EXPLORATION_FRACTION
+        child.prior = child.prior * (1 - frac) + n * frac
 
-def run_mcts(game, nnet, training=False):
+def select_leaf(root, game):
+    node = root
+    scratch_game = game.clone()
+    search_path = [node]
+    while node.expanded():
+        action, node = select_child(node)
+        scratch_game.make_move(action)
+        search_path.append(node)
+    if scratch_game.winner is not None:
+        backpropagate(search_path, 1)
+        return None
+    return search_path, scratch_game
+
+def run_mcts(cfg, game, nnet, training=False):
     root = Node(0)
     evaluate(root, game, nnet)
-    if training: add_exploration_noise(root)
-    for _ in range(NUM_SIMULATIONS):
+    if training: add_exploration_noise(root, cfg.dirichlet_alpha, cfg.dirichlet_frac)
+    for _ in range(cfg.num_simulations):
         node = root
         scratch_game = game.clone()
         search_path = [node]
@@ -106,4 +124,5 @@ def run_mcts(game, nnet, training=False):
         else:
             value = evaluate(node, scratch_game, nnet)
             backpropagate(search_path, -value)
-    return select_action(game, root), root
+    temp_moves = cfg.temp_moves if training else 0
+    return select_action(game, root, training, temp_moves), root
