@@ -39,11 +39,11 @@ class NaiveAgent(AgentBase):
             Move: The agent's move
         """
 
-        if turn == 2:
-            if self.should_swap(board):
-                return Move(-1, -1)
-
         game = self.convert_board(board)
+
+        if turn == 2:
+            if self.should_swap(game, self.nnet):
+                return Move(-1, -1)
 
         move, root = mcts_search(game, iters=1000)
 
