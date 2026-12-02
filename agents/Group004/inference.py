@@ -132,45 +132,47 @@ MCTS or the agent must handle swapping separately.
 This function does not train the neural network, update its
 weights, run MCTS simulations or select the final move.
 """
-    n = nnet.n
-
     if not games:
+        return np.empty((0, nnet.n * nnet.n), dtype=np.float32), np.empty((0,), dtype=np.float32)
+    boards = np.stack([board_array(game.board) for game in games])
+    players = np.array([colour_id(game.current_player) for game in games], np.int8)
+
+    return predict_arrays(boards, players, nnet)
+
+
+
+
+# for gpu-friendly batch prediction for training
+
+def predict_arrays(boards, players, nnet):
+
+    n = nnet.n
+    boards = np.asarray(boards, np.int8)
+    players = np.asarray(players, np.int8)
+
+    if len(boards)==0:
         return (
-            np.empty((0, N * N), dtype=np.float32),
+            np.empty((0, n * n), dtype=np.float32),
             np.empty((0,), dtype=np.float32)
         )
-    boards = []
-    masks = []
 
-    for game in games:
-        board = board_array(game.board)
-
-        boards.append(encode(board, game.current_player))
-        masks.append(get_legal_mask(game, board))
-
-    boards = np.stack(boards)
-    masks = np.stack(masks)
+    xp = encode(boards, players)
+    masks = (xp[:, 0] + xp[:, 1] == 0).reshape(len(boards), -1)
 
     device = next(nnet.parameters()).device
-
-    x = torch.from_numpy(boards).to(device)
+    x = torch.from_numpy(xp).to(device)
     mask = torch.from_numpy(masks).to(device)
 
     nnet.eval()
-
     with torch.inference_mode():
         logits, values = nnet(x)
         logits = logits.masked_fill(~mask, float("-inf"))
         policies = torch.softmax(logits, dim=1)
 
-    policies = policies.cpu().numpy()
-    values = values.cpu().numpy()
+    policies = policies.cpu().numpy().reshape(-1, n, n)
+    values = values.cpu().numpy().reshape(-1)
 
-    for i, game in enumerate(games):
-        if game.current_player == Colour.BLUE:
-            policies[i] = policies[i].reshape(n, n).T.reshape(n * n)
+    blue = players == BLUE_ID  # replaces the games / Colour.BLUE loop
+    policies[blue] = policies[blue].transpose(0, 2, 1)
 
-    return policies, values
-
-
-
+    return policies.reshape(-1, n*n), values

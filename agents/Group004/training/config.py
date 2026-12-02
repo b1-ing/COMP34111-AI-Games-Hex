@@ -1,0 +1,64 @@
+from dataclasses import dataclass, replace, asdict
+from pathlib import Path
+import json
+
+
+@dataclass(frozen=True)
+class HexConfig(object):
+    name: str
+    seed: int = 0
+
+    # board and network
+    size: int = 11
+    channels: int = 64
+    blocks: int = 6
+
+    # MCTS
+    num_simulations: int = 200  # per move in self-play
+    c_puct: float = 1.5
+    dirichlet_alpha: float = 0.1  # roughly 10 / number of legal moves
+    dirichlet_frac: float = 0.25  # how much noise is mixed into the root priors
+    temp_moves: int = 12  # sample moves for this many plies, then play the best
+
+    # self-play and buffer
+    rounds: int = 300
+    games_per_round: int = 128
+    games_in_parallel: int = 64
+    buffer_positions: int = 500_000  # buffer capacity
+    min_buffer: int = 20_000  # don't train until this many positions
+
+    # training
+    batch_size: int = 256
+    train_steps: int = 235
+    lr: float = 1e-3
+    weight_decay: float = 1e-4
+
+    # evaluation
+    eval_every: int = 10  # rounds between arena checks
+    promote_threshold: float = 0.55
+    arena_games: int = 50
+
+    # multithreading
+    num_workers: int = 10
+
+    @property
+    def run_dir(self) -> Path:
+        return Path("runs") / self.name
+
+    def save(self):
+        self.run_dir.mkdir(parents=True, exist_ok=True)
+        (self.run_dir / "config.json").write_text(json.dumps(asdict(self), indent=2))
+
+BASE = HexConfig(name="11x11_main")
+
+CONFIGS = {
+    "5x5_debug": replace(BASE, name="5x5_debug", size=5, channels=32, blocks=4,
+                         num_simulations=50, dirichlet_alpha=0.5, temp_moves=4,
+                         rounds=30, games_per_round=64, games_in_parallel=16,
+                         buffer_positions=20_000, min_buffer=1_000,
+                         train_steps=50, eval_every=5, arena_games=50),
+    "7x7": replace(BASE, name="7x7", size=7, num_simulations=100, dirichlet_alpha=0.2,
+                   temp_moves=8, rounds=200, games_in_parallel=32, buffer_positions=100_000,
+                   min_buffer=5_000),
+    "11x11_main": BASE,
+}
