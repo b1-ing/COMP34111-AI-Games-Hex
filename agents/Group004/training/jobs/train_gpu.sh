@@ -3,7 +3,7 @@
 #SBATCH -p gpuL
 #SBATCH --gres=gpu:1
 #SBATCH -n 1
-#SBATCH -c 12
+#SBATCH -c 10
 #SBATCH --mem=32G
 #SBATCH -t 0-10
 #SBATCH --output=/mnt/iusers01/fse-ugpgt01/compsci01/x77599jl/COMP34111-AI-Games-Hex/runs/hex_train1/slurm_%j.out
