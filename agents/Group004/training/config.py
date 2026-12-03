@@ -30,7 +30,7 @@ class HexConfig(object):
     # training
     batch_size: int = 256
     train_steps: int = 235
-    lr: float = 1e-3
+    lr: float = 1e-4    # NOTE: it was 1e-3 for the first 832 rounds, kicking it down since literature does this
     weight_decay: float = 1e-4
 
     # evaluation
