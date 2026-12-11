@@ -1,8 +1,11 @@
-Opponent,Moves,Total Runtime (s),Average CPU (%),Peak Observed RAM (MB),Average Move Time (s),Max Move Time (s)
-PathAgent,11,6.557,743.23,207.8,0.534,0.708
-NaiveAgent,11,5.702,752.72,206.14,0.51,0.903
-StrongPathAgent,16,11.41,715.65,209.03,0.472,0.542
-StrongPathAgent,16,11.549,710.55,208.66,0.486,0.603
-StrongPathAgent,14,10.976,669.77,207.3,0.496,0.658
-TacticalHexAgent,18,22.364,469.57,208.15,0.5,0.58
-TacticalHexAgent,18,21.578,470.02,208.82,0.484,0.669
+Opponent,Colour,Moves,Total Runtime (s),Average CPU (%),Peak Observed RAM (MB),Average Move Time (s),Max Move Time (s)
+NaiveAgent,RED,12,7.003,730.31,208.05,0.575,0.948
+NaiveAgent,RED,15,7.901,782.56,207.8,0.517,0.625
+NaiveAgent,BLUE,16,8.394,771.4,208.8,0.516,0.61
+NaiveAgent,BLUE,17,8.731,777.9,207.81,0.505,0.681
+PathAgent,RED,12,7.725,766.02,208.15,0.586,0.794
+PathAgent,RED,15,9.488,745.68,208.21,0.564,0.871
+StrongPathAgent,BLUE,15,12.798,773.53,207.89,0.562,0.659
+StrongPathAgent,RED,13,10.457,792.34,207.44,0.514,0.617
+TacticalHexAgent,BLUE,12,13.836,775.06,208.07,0.547,0.708
+TacticalHexAgent,RED,12,17.742,715.79,207.96,0.609,1.031

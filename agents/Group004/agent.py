@@ -19,63 +19,165 @@ from agents.Group004.inference import (
 from agents.Group004.mcts_new import run_mcts, run_mcts_batched
 from agents.Group004.tactics import tactical_move
 
+import json
+import time
+from pathlib import Path
+
 WEIGHTS = os.path.join(os.path.dirname(__file__), "weights", "best.pt")
 SIMS = 600
 
+
 class HexZeroAgent(AgentBase):
-    """This class describes the default Hex agent. It will randomly send a
-    valid move at each turn, and it will choose to swap with a 50% chance.
-
-    The class inherits from AgentBase, which is an abstract class.
-    The AgentBase contains the colour property which you can use to get the agent's colour.
-    You must implement the make_move method to make the agent functional.
-    You CANNOT modify the AgentBase class, otherwise your agent might not function.
-    """
-
     def __init__(self, colour: Colour):
         super().__init__(colour)
-        ckpt = torch.load(WEIGHTS, map_location="cpu", weights_only=True)
+        self.initial_colour = colour.name
+        weights = os.environ.get(f"HEX_WEIGHTS_{self.initial_colour}", WEIGHTS)
+        ckpt = torch.load(weights, map_location="cpu", weights_only=True)
+
         try:
-            torch.set_num_threads(min(8, len(os.sched_getaffinity(0)))) #ensure we are within limits of docker image
+            torch.set_num_threads(min(8, len(os.sched_getaffinity(0))))
         except AttributeError:
             torch.set_num_threads(min(8, os.cpu_count() or 1))
+
         self.nnet = HexNet(**ckpt["config"])
         self.nnet.load_state_dict(ckpt["net"])
         self.nnet.eval()
         self.cfg = SimpleNamespace(num_simulations=SIMS)
 
+        # Monitoring is enabled only by the benchmark script.
+        stats_dir = os.environ.get("HEX_BENCHMARK_STATS_DIR")
+        self.stats_path = (
+            Path(stats_dir) / f"{self.initial_colour}.json"
+            if stats_dir else None
+        )
+
+        if self.stats_path is not None:
+            import psutil
+            self.process = psutil.Process(os.getpid())
+            self.move_times = []
+            self.cpu_seconds = 0.0
+            self.peak_ram = 0.0
+            self.fallbacks = 0
+            self._save_stats()
+
+    def _save_stats(self):
+        # Save after each move: the engine may kill agent processes at game end.
+        self.peak_ram = max(
+            self.peak_ram,
+            self.process.memory_info().rss / (1024 ** 2)
+        )
+
+        total = sum(self.move_times)
+
+        stats = {
+            "pid": os.getpid(),
+            "moves": len(self.move_times),
+            "active_seconds": round(total, 6),
+            "avg_cpu_percent": round(100 * self.cpu_seconds / total, 2) if total else None,
+            "peak_observed_rss_mib": round(self.peak_ram, 2),
+            "avg_move_seconds": round(total / len(self.move_times), 6) if self.move_times else None,
+            "max_move_seconds": round(max(self.move_times), 6) if self.move_times else None,
+            "fallbacks": self.fallbacks,
+        }
+
+        temp = self.stats_path.with_suffix(".tmp")
+        temp.write_text(json.dumps(stats), encoding="utf-8")
+        temp.replace(self.stats_path)
+
     def make_move(self, turn: int, board: Board, opp_move: Move | None) -> Move:
+
+        if self.stats_path is not None:
+            start = time.perf_counter()
+            cpu_start = self.process.cpu_times()
+
         try:
             # P1: Select a precomputed opening move
             if turn == 1:
-                return Move(*get_opening_move())
+                try:
+                    opening_move = get_opening_move()
+
+                    if opening_move is not None:
+                        r, c = opening_move
+
+                        if (
+                            0 <= r < board.size
+                            and 0 <= c < board.size
+                            and board.tiles[r][c].colour is None
+                        ):
+                            return Move(r, c)
+
+                except (OSError, ValueError, KeyError, IndexError, TypeError):
+                    pass
 
             game = self.convert_board(board)
 
             # P2: Use the precomputed swap strategy
             if turn == 2:
-                if should_swap_opening(game):
+                try:
+                    swap = should_swap_opening(game)
+                except (OSError, ValueError, KeyError, IndexError, TypeError):
+                    swap = self.should_swap(game, self.nnet)
+
+                if swap:
                     return Move(-1, -1)
 
-            opp = (opp_move.x, opp_move.y) if opp_move is not None and opp_move.x >= 0 else None
+            # Check for tactical moves
+            opp = (
+                (opp_move.x, opp_move.y)
+                if opp_move is not None and opp_move.x >= 0
+                else None
+            )
+
             quick = tactical_move(game, opp)
+
             if quick is not None:
                 return Move(*quick)
 
-            # Normal MCTS search
-            action, _ = run_mcts_batched(self.cfg, game, self.nnet, batch_size=16)
+            # Normal batched MCTS search
+            action, _ = run_mcts_batched(
+                self.cfg,
+                game,
+                self.nnet,
+                batch_size=16
+            )
 
             return Move(*action)
 
         except Exception:
             import traceback, sys
             traceback.print_exc(file=sys.stderr)
+
+            if self.stats_path is not None:
+                self.fallbacks += 1
+
             for row in board.tiles:
                 for tile in row:
                     if tile.colour is None:
                         return Move(tile.x, tile.y)
 
-                
+        finally:
+            if self.stats_path is not None:
+                elapsed = time.perf_counter() - start
+                cpu_end = self.process.cpu_times()
+
+                self.move_times.append(elapsed)
+
+                self.cpu_seconds += (
+                    cpu_end.user + cpu_end.system
+                    - cpu_start.user - cpu_start.system
+                )
+
+                try:
+                    self._save_stats()
+                except OSError:
+                    import traceback
+                    traceback.print_exc()
+
+    def should_swap(self, game, nnet):
+        policies, values = predict_batch([game], nnet)
+        value = values[0].item()
+        return value < -0.3
+
     def convert_board(self, board):
         game = Hex()
 
