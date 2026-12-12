@@ -169,7 +169,6 @@ def predict_arrays(boards, players, nnet):
     x = torch.from_numpy(xp).to(device)
     mask = torch.from_numpy(masks).to(device)
 
-    nnet.eval()
     with torch.inference_mode():
         logits, values = nnet(x)
         logits = logits.masked_fill(~mask, float("-inf"))

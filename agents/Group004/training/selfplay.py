@@ -7,7 +7,17 @@ from agents.Group004.net import HexNet
 from agents.Group004.inference import board_array, colour_id, predict_batch
 from agents.Group004.mcts_new import run_mcts, select_action, add_exploration_noise, backpropagate, Node, select_leaf, expand
 
+def new_move(slot, cfg):
+    slot["full"] = random.random() < cfg.full_prob
+    slot["target"] = cfg.full_sims if slot["full"] else cfg.fast_sims
 
+def new_game(cfg):
+    game = Hex(cfg.size)
+    if random.random() < cfg.random_open_prob:
+        game.make_move((random.randrange(cfg.size), random.randrange(cfg.size)))
+    slot = {"game": game, "history": [], "root": Node(0), "sims": 0}
+    new_move(slot, cfg)
+    return slot
 
 def _worker_init():
     # sets up a thread
@@ -54,8 +64,7 @@ def run_selfplay_batched(cfg, nnet, games, parallel):
     while active or started < games:
         while len(active) < parallel and started < games:
 
-            game = Hex(cfg.size)
-            active.append({"game": game, "history": [], "root": Node(0), "sims": 0})
+            active.append(new_game(cfg))
             started += 1
 
         pending = [] #literally the same thing as the ready_queue: here i use an array because i think its overengineering
@@ -73,7 +82,8 @@ def run_selfplay_batched(cfg, nnet, games, parallel):
                 leaf = path[-1]
                 expand(leaf, scratch, policies)
                 if leaf is slot["root"]:
-                    add_exploration_noise(slot["root"], cfg.dirichlet_alpha, cfg.dirichlet_frac)
+                    if slot["full"]:
+                        add_exploration_noise(slot["root"], cfg.dirichlet_alpha, cfg.dirichlet_frac)
                 else:
                     slot["sims"] += 1
                 backpropagate(path, -values) #backpropagation, copied and pasted from run_mcts
@@ -82,10 +92,11 @@ def run_selfplay_batched(cfg, nnet, games, parallel):
         for slot in list(active):
             game, sims = slot["game"], slot["sims"]
             root = slot.get("root")
-            if sims < cfg.num_simulations:
+            if sims < slot["target"]:
                 continue
             player = game.current_player
-            slot["history"].append((board_array(game.board), colour_id(player), store_search_statistics(root, player, cfg.size))) #ALL the game histories get saved
+            if slot["full"]:
+                slot["history"].append((board_array(game.board), colour_id(player), store_search_statistics(root, player, cfg.size))) #ALL the game histories get saved
             action = select_action(game, root, training=True, temp_moves=cfg.temp_moves) #the noise in the ref code is handled within select_action
             game.make_move(action)
 
@@ -93,7 +104,8 @@ def run_selfplay_batched(cfg, nnet, games, parallel):
                 child = root.children[action]  # subtree for the new position
                 slot["root"] = child  # instead of Node(0)
                 slot["sims"] = child.visit_count  # still run a full new search
-                if child.expanded():  # already has children: noise goes on now
+                new_move(slot, cfg)
+                if child.expanded() and slot["full"]:  # already has children: noise goes on now
                     add_exploration_noise(child, cfg.dirichlet_alpha, cfg.dirichlet_frac)
             else:
                 for board, player, pi in slot["history"]:

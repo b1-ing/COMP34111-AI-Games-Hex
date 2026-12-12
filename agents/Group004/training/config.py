@@ -41,6 +41,11 @@ class HexConfig(object):
     # multithreading
     num_workers: int = 10
 
+    full_sims: int = 600  # playout cap randomisation: sims on a "full" (stored) move
+    fast_sims: int = 100  # sims on a "fast" (not stored) move
+    full_prob: float = 0.25  # fraction of moves that get a full search
+    random_open_prob: float = 0.5
+
     @property
     def run_dir(self) -> Path:
         return Path("runs") / self.name
@@ -56,11 +61,11 @@ CONFIGS = {
                          num_simulations=50, dirichlet_alpha=0.5, temp_moves=4,
                          rounds=30, games_per_round=64, games_in_parallel=16,
                          buffer_positions=20_000, min_buffer=1_000,
-                         train_steps=50, eval_every=5, arena_games=50),
+                         train_steps=50, eval_every=5, arena_games=50, full_sims=100, fast_sims=25),
     "7x7": replace(BASE, name="7x7", size=7, num_simulations=100, dirichlet_alpha=0.2,
                    temp_moves=8, rounds=200, games_in_parallel=32, buffer_positions=100_000,
                    min_buffer=5_000),
     "11x11_main": BASE,
 
-    "11x11_exp": replace(BASE, name="11x11_exp", lr=1e-3, blocks=10),
+    "11x11_exp": replace(BASE, name="11x11_exp", num_workers=4, games_per_round=256, games_in_parallel=64, lr=3e-4, blocks=10, train_steps=120, buffer_positions=150_000),
 }
