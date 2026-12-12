@@ -16,7 +16,7 @@ source agents/Group004/training/jobs/memlog.sh
 memlog $OUT/mem.log
 nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used --format=csv,noheader -l 60 >> $OUT/gpu.csv &
 echo "$(date '+%F %T') job $SLURM_JOB_ID on $(hostname) cpus=$SLURM_CPUS_PER_TASK $(nvidia-smi --query-gpu=name --format=csv,noheader)" | tee -a $OUT/train.log
-python -u -m agents.Group004.training.coach --config 11x11_main --resume --rounds 2000 \
+python -u -m agents.Group004.training.coach --config 11x11_exp --resume --rounds 3000 \
     >> $OUT/train.log 2>&1
 rc=$?
 echo "$(date '+%F %T') job $SLURM_JOB_ID coach exit code: $rc" | tee -a $OUT/train.log
