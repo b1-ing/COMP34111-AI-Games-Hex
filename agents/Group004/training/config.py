@@ -67,5 +67,5 @@ CONFIGS = {
                    min_buffer=5_000),
     "11x11_main": BASE,
 
-    "11x11_exp": replace(BASE, name="11x11_exp", num_workers=4, games_per_round=256, games_in_parallel=64, lr=3e-4, blocks=10, train_steps=120),
+    "11x11_exp": replace(BASE, name="11x11_exp", games_per_round=256, games_in_parallel=64, lr=3e-4, blocks=10, train_steps=120),
 }
