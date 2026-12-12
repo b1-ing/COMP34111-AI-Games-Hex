@@ -1,4 +1,5 @@
 
+
 from random import choice
 
 from src.AgentBase import AgentBase
@@ -118,8 +119,19 @@ class HexZeroAgent(AgentBase):
 
             game = self.convert_board(board)
 
+            # Opening book: P2's swap decision
+
             # P2: Use the precomputed swap strategy
             if turn == 2:
+                try:
+                    swap = should_swap_opening(game)
+                    print(f"[OPENING BOOK] Swap decision: {swap}",
+              flush=True)
+                except (OSError, ValueError, KeyError, IndexError, TypeError):
+                    print(f"[OPENING BOOK] Failed: {e}", flush=True)
+                    swap = self.should_swap(game, self.nnet)
+
+                if swap:
                 try:
                     swap = should_swap_opening(game)
                 except (OSError, ValueError, KeyError, IndexError, TypeError):
@@ -127,6 +139,8 @@ class HexZeroAgent(AgentBase):
 
                 if swap:
                     return Move(-1, -1)
+
+            # Normal MCTS search
 <<<<<<< HEAD
 
             # Check for tactical moves
@@ -151,7 +165,7 @@ class HexZeroAgent(AgentBase):
 
 =======
             action, root = run_mcts(
-                    self.cfg, game, self.nnet, training=False
+                self.cfg, game, self.nnet, training=False
             )
 
             stats = root.timing
@@ -163,7 +177,7 @@ class HexZeroAgent(AgentBase):
                     os.path.dirname(__file__),
                     "turn_timing_temp.csv"
                 )
-)
+            )
 
             timing_stats = {
                 "Turn": turn,
@@ -189,8 +203,10 @@ class HexZeroAgent(AgentBase):
                     writer.writeheader()
 
                 writer.writerow(timing_stats)
+
 >>>>>>> 75931c0 ( logging)
             return Move(*action)
+
 
         except Exception:
             import traceback, sys
@@ -203,6 +219,7 @@ class HexZeroAgent(AgentBase):
                 for tile in row:
                     if tile.colour is None:
                         return Move(tile.x, tile.y)
+
 
         finally:
             if self.stats_path is not None:
