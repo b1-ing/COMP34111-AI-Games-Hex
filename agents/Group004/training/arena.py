@@ -93,7 +93,7 @@ def main():
     parser.add_argument("checkpoint_a", type=Path)
     parser.add_argument("checkpoint_b", type=Path)
     parser.add_argument("--games", type=int, default=10)
-    parser.add_argument("--sims", type=int, default=100)
+    parser.add_argument("--sims", type=int, default=200)
     parser.add_argument("--size", type=int, default=11)
     # parser.add_argument("--channels", type=int, default=64)
     # parser.add_argument("--blocks", type=int, default=6)

@@ -16,10 +16,11 @@ from agents.Group004.inference import (
     get_opening_move,
     should_swap_opening
 )
-from agents.Group004.mcts_new import run_mcts
+from agents.Group004.mcts_new import run_mcts, run_mcts_batched
+from agents.Group004.tactics import tactical_move
 
 WEIGHTS = os.path.join(os.path.dirname(__file__), "weights", "best.pt")
-SIMS = 200
+SIMS = 600
 
 class HexZeroAgent(AgentBase):
     """This class describes the default Hex agent. It will randomly send a
@@ -56,14 +57,19 @@ class HexZeroAgent(AgentBase):
                 if should_swap_opening(game):
                     return Move(-1, -1)
 
+            opp = (opp_move.x, opp_move.y) if opp_move is not None and opp_move.x >= 0 else None
+            quick = tactical_move(game, opp)
+            if quick is not None:
+                return Move(*quick)
+
             # Normal MCTS search
-            action, _ = run_mcts(
-                self.cfg, game, self.nnet, training=False
-            )
+            action, _ = run_mcts_batched(self.cfg, game, self.nnet, batch_size=16)
 
             return Move(*action)
 
         except Exception:
+            import traceback, sys
+            traceback.print_exc(file=sys.stderr)
             for row in board.tiles:
                 for tile in row:
                     if tile.colour is None:

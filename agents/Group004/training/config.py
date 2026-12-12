@@ -61,4 +61,6 @@ CONFIGS = {
                    temp_moves=8, rounds=200, games_in_parallel=32, buffer_positions=100_000,
                    min_buffer=5_000),
     "11x11_main": BASE,
+
+    "11x11_exp": replace(BASE, name="11x11_exp", lr=1e-3, blocks=10),
 }
