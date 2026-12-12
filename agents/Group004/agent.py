@@ -11,6 +11,7 @@ from types import SimpleNamespace
 
 from agents.Group004.game_state import Hex
 from agents.Group004.net import HexNet
+<<<<<<< HEAD
 from agents.Group004.inference import (
     predict_batch,
     get_opening_move,
@@ -19,6 +20,12 @@ from agents.Group004.inference import (
 from agents.Group004.mcts_new import run_mcts, run_mcts_batched
 from agents.Group004.tactics import tactical_move
 
+=======
+from agents.Group004.inference import predict_batch
+from agents.Group004.mcts_new import run_mcts
+import os
+import csv
+>>>>>>> 75931c0 ( logging)
 import json
 import time
 from pathlib import Path
@@ -120,6 +127,7 @@ class HexZeroAgent(AgentBase):
 
                 if swap:
                     return Move(-1, -1)
+<<<<<<< HEAD
 
             # Check for tactical moves
             opp = (
@@ -141,6 +149,47 @@ class HexZeroAgent(AgentBase):
                 batch_size=16
             )
 
+=======
+            action, root = run_mcts(
+                    self.cfg, game, self.nnet, training=False
+            )
+
+            stats = root.timing
+
+            # Record MCTS vs neural network execution time
+            file = os.environ.get(
+                "HEX_TIMING_FILE",
+                os.path.join(
+                    os.path.dirname(__file__),
+                    "turn_timing_temp.csv"
+                )
+)
+
+            timing_stats = {
+                "Turn": turn,
+                "Colour": self.colour.name,
+                "Total MCTS Time (s)": round(stats["total_mcts_time"], 6),
+                "Neural Network Time (s)": round(stats["inference_time"], 6),
+                "Exclusive MCTS Time (s)": round(stats["exclusive_mcts_time"], 6),
+                "Neural Network Calls": stats["inference_calls"],
+                "Neural Network Time (%)": round(
+                    100 * stats["inference_time"] / stats["total_mcts_time"], 2
+                ),
+                "Exclusive MCTS Time (%)": round(
+                    100 * stats["exclusive_mcts_time"] / stats["total_mcts_time"], 2
+                )
+            }
+
+            write_header = not os.path.exists(file) or os.path.getsize(file) == 0
+
+            with open(file, "a", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=timing_stats.keys())
+
+                if write_header:
+                    writer.writeheader()
+
+                writer.writerow(timing_stats)
+>>>>>>> 75931c0 ( logging)
             return Move(*action)
 
         except Exception:

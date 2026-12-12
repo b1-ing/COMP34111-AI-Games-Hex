@@ -13,9 +13,9 @@ from src.Colour import Colour
 ROOT = Path(__file__).resolve().parent
 
 WEIGHTS = ROOT.parent.parent / "runs" / "11x11_main" / "best.pt"
-OUTPUT = ROOT / "opening_book_1000.json"
+OUTPUT = ROOT / "opening_book_10000.json"
 
-SIMULATIONS = 1000
+SIMULATIONS = 10000
 NUM_OPENING_MOVES = 5
 SWAP_THRESHOLD = 0.0
 

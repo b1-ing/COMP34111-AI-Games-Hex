@@ -8,13 +8,14 @@ from math import log, sqrt
 from agents.Group004.game_state import Hex
 from agents.Group004.inference import predict_batch
 from src.Colour import Colour
-
+from time import perf_counter
 # hyperparameters, now lives in config.py
 c_base = 19652
 c_init = 1.25
 NUM_SAMPLING_MOVES = 10
 DIRICHLET_ALPHA = 0.1   # todo: tune
 EXPLORATION_FRACTION = 0.25
+<<<<<<< HEAD
 NUM_SIMULATIONS = 800
 VIRTUAL_LOSS = 1
 
@@ -22,6 +23,11 @@ def apply_virtual_loss(path, sign):
     for node in path:
         node.visit_count += sign * VIRTUAL_LOSS
         node.value_sum -= sign * VIRTUAL_LOSS
+=======
+NUM_SIMULATIONS = 200
+inference_time = 0.0
+inference_calls = 0
+>>>>>>> 75931c0 ( logging)
 
 class Node:
     def __init__(self, prior):
@@ -60,7 +66,14 @@ def select_child(node: Node):
 
 def evaluate(node, game, nnet):
     # no softmax as predict_batch does this
+    global inference_time, inference_calls
+    start = perf_counter()
+
     policies, values = predict_batch([game], nnet)
+
+    inference_time += perf_counter() - start
+    inference_calls += 1
+
     expand(node, game, policies[0])
     return float(values[0])
 
@@ -113,6 +126,13 @@ def select_leaf(root, game):
     return search_path, scratch_game
 
 def run_mcts(cfg, game, nnet, training=False):
+    global inference_time, inference_calls
+
+    inference_time = 0.0
+    inference_calls = 0
+
+    mcts_start = perf_counter()
+
     root = Node(0)
     evaluate(root, game, nnet)
     if training: add_exploration_noise(root, cfg.dirichlet_alpha, cfg.dirichlet_frac)
@@ -132,6 +152,7 @@ def run_mcts(cfg, game, nnet, training=False):
             value = evaluate(node, scratch_game, nnet)
             backpropagate(search_path, -value)
     temp_moves = cfg.temp_moves if training else 0
+<<<<<<< HEAD
     return select_action(game, root, training, temp_moves), root
 
 
@@ -170,3 +191,18 @@ def run_mcts_batched(cfg, game, nnet, batch_size=16):
             expand(leaf, leaf_game, policy)
             backpropagate(path, -float(value))
     return select_action(game, root, training=False), root
+=======
+
+     # Performance profiling
+    total_mcts_time = perf_counter() - mcts_start
+    exclusive_mcts_time = total_mcts_time - inference_time
+
+    root.timing = {
+        "total_mcts_time": total_mcts_time,
+        "inference_time": inference_time,
+        "exclusive_mcts_time": exclusive_mcts_time,
+        "inference_calls": inference_calls
+    }
+
+    return select_action(game, root, training, temp_moves), root
+>>>>>>> 75931c0 ( logging)
