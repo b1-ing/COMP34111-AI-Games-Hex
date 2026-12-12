@@ -191,3 +191,33 @@ plt.close()
 
 print(f"\nSuccessful games: {len(all_games)}/{NUM_GAMES}")
 print(f"Results saved to: {OUTPUT}")
+
+# Overall numerical timing summary
+avg_nn = data["Neural Network Time (s)"].mean()
+avg_mcts = data["Exclusive MCTS Time (s)"].mean()
+avg_total = avg_nn + avg_mcts
+
+nn_percentage = 100 * avg_nn / avg_total
+mcts_percentage = 100 * avg_mcts / avg_total
+
+summary = (
+    f"\n===== BENCHMARK SUMMARY =====\n"
+    f"Games completed: {data['Game'].nunique()}\n"
+    f"Total searches recorded: {len(data)}\n\n"
+    f"Average NN inference time: {avg_nn:.4f} s\n"
+    f"Average exclusive MCTS time: {avg_mcts:.4f} s\n"
+    f"Average total search time: {avg_total:.4f} s\n\n"
+    f"Neural network contribution: {nn_percentage:.2f}%\n"
+    f"Exclusive MCTS contribution: {mcts_percentage:.2f}%\n\n"
+    f"NN standard deviation: "
+    f"{data['Neural Network Time (s)'].std():.4f} s\n"
+    f"MCTS standard deviation: "
+    f"{data['Exclusive MCTS Time (s)'].std():.4f} s\n"
+    f"Average NN calls per search: "
+    f"{data['Neural Network Calls'].mean():.2f}\n"
+    f"=============================\n"
+)
+
+print(summary)
+
+(OUTPUT / "timing_summary.txt").write_text(summary)

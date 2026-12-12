@@ -13,7 +13,7 @@ from src.Colour import Colour
 ROOT = Path(__file__).resolve().parent
 
 WEIGHTS = ROOT.parent.parent / "runs" / "11x11_main" / "best.pt"
-OUTPUT = ROOT / "opening_book_10000.json"
+OUTPUT = ROOT / "opening_book_win_rate.json"
 
 SIMULATIONS = 10000
 NUM_OPENING_MOVES = 5

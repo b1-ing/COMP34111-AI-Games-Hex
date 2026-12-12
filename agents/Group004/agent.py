@@ -1,5 +1,4 @@
 
-
 from random import choice
 
 from src.AgentBase import AgentBase
@@ -12,7 +11,6 @@ from types import SimpleNamespace
 
 from agents.Group004.game_state import Hex
 from agents.Group004.net import HexNet
-<<<<<<< HEAD
 from agents.Group004.inference import (
     predict_batch,
     get_opening_move,
@@ -21,14 +19,11 @@ from agents.Group004.inference import (
 from agents.Group004.mcts_new import run_mcts, run_mcts_batched
 from agents.Group004.tactics import tactical_move
 
-=======
-from agents.Group004.inference import predict_batch
-from agents.Group004.mcts_new import run_mcts
-import os
 import csv
->>>>>>> 75931c0 ( logging)
 import json
 import time
+import sys
+import traceback
 from pathlib import Path
 
 WEIGHTS = os.path.join(os.path.dirname(__file__), "weights", "best.pt")
@@ -51,6 +46,10 @@ class HexZeroAgent(AgentBase):
         self.nnet.load_state_dict(ckpt["net"])
         self.nnet.eval()
         self.cfg = SimpleNamespace(num_simulations=SIMS)
+
+        # Per-turn timing CSV
+        self.timing_file = os.environ.get("HEX_TIMING_FILE")
+        self.timing_warning_shown = False
 
         # Monitoring is enabled only by the benchmark script.
         stats_dir = os.environ.get("HEX_BENCHMARK_STATS_DIR")
@@ -92,6 +91,58 @@ class HexZeroAgent(AgentBase):
         temp.write_text(json.dumps(stats), encoding="utf-8")
         temp.replace(self.stats_path)
 
+    def _save_timing(self, turn, root):
+        # Only record timing when benchmarking.
+        if self.timing_file is None:
+            return
+
+        stats = getattr(root, "timing", None)
+
+        if stats is None:
+            if not self.timing_warning_shown:
+                print(
+                    "[TIMING] Batched MCTS does not provide root.timing",
+                    file=sys.stderr,
+                    flush=True
+                )
+                self.timing_warning_shown = True
+            return
+
+        total = stats["total_mcts_time"]
+        inference = stats["inference_time"]
+        exclusive = stats["exclusive_mcts_time"]
+
+        timing_stats = {
+            "Turn": turn,
+            "Colour": self.colour.name,
+            "Total MCTS Time (s)": round(total, 6),
+            "Neural Network Time (s)": round(inference, 6),
+            "Exclusive MCTS Time (s)": round(exclusive, 6),
+            "Neural Network Calls": stats["inference_calls"],
+            "Neural Network Time (%)": round(
+                100 * inference / total, 2
+            ) if total else 0,
+            "Exclusive MCTS Time (%)": round(
+                100 * exclusive / total, 2
+            ) if total else 0
+        }
+
+        write_header = (
+            not os.path.exists(self.timing_file)
+            or os.path.getsize(self.timing_file) == 0
+        )
+
+        with open(self.timing_file, "a", newline="") as f:
+            writer = csv.DictWriter(
+                f,
+                fieldnames=timing_stats.keys()
+            )
+
+            if write_header:
+                writer.writeheader()
+
+            writer.writerow(timing_stats)
+
     def make_move(self, turn: int, board: Board, opp_move: Move | None) -> Move:
 
         if self.stats_path is not None:
@@ -108,8 +159,8 @@ class HexZeroAgent(AgentBase):
                         r, c = opening_move
 
                         if (
-                            0 <= r < board.size
-                            and 0 <= c < board.size
+                            0 <= r < len(board.tiles)
+                            and 0 <= c < len(board.tiles[r])
                             and board.tiles[r][c].colour is None
                         ):
                             return Move(r, c)
@@ -119,19 +170,8 @@ class HexZeroAgent(AgentBase):
 
             game = self.convert_board(board)
 
-            # Opening book: P2's swap decision
-
             # P2: Use the precomputed swap strategy
             if turn == 2:
-                try:
-                    swap = should_swap_opening(game)
-                    print(f"[OPENING BOOK] Swap decision: {swap}",
-              flush=True)
-                except (OSError, ValueError, KeyError, IndexError, TypeError):
-                    print(f"[OPENING BOOK] Failed: {e}", flush=True)
-                    swap = self.should_swap(game, self.nnet)
-
-                if swap:
                 try:
                     swap = should_swap_opening(game)
                 except (OSError, ValueError, KeyError, IndexError, TypeError):
@@ -139,9 +179,6 @@ class HexZeroAgent(AgentBase):
 
                 if swap:
                     return Move(-1, -1)
-
-            # Normal MCTS search
-<<<<<<< HEAD
 
             # Check for tactical moves
             opp = (
@@ -156,60 +193,23 @@ class HexZeroAgent(AgentBase):
                 return Move(*quick)
 
             # Normal batched MCTS search
-            action, _ = run_mcts_batched(
+            action, root = run_mcts_batched(
                 self.cfg,
                 game,
                 self.nnet,
                 batch_size=16
             )
 
-=======
-            action, root = run_mcts(
-                self.cfg, game, self.nnet, training=False
-            )
+            # Record MCTS and neural network execution times.
+            # Logging failures must not affect gameplay.
+            try:
+                self._save_timing(turn, root)
+            except Exception:
+                traceback.print_exc(file=sys.stderr)
 
-            stats = root.timing
-
-            # Record MCTS vs neural network execution time
-            file = os.environ.get(
-                "HEX_TIMING_FILE",
-                os.path.join(
-                    os.path.dirname(__file__),
-                    "turn_timing_temp.csv"
-                )
-            )
-
-            timing_stats = {
-                "Turn": turn,
-                "Colour": self.colour.name,
-                "Total MCTS Time (s)": round(stats["total_mcts_time"], 6),
-                "Neural Network Time (s)": round(stats["inference_time"], 6),
-                "Exclusive MCTS Time (s)": round(stats["exclusive_mcts_time"], 6),
-                "Neural Network Calls": stats["inference_calls"],
-                "Neural Network Time (%)": round(
-                    100 * stats["inference_time"] / stats["total_mcts_time"], 2
-                ),
-                "Exclusive MCTS Time (%)": round(
-                    100 * stats["exclusive_mcts_time"] / stats["total_mcts_time"], 2
-                )
-            }
-
-            write_header = not os.path.exists(file) or os.path.getsize(file) == 0
-
-            with open(file, "a", newline="") as f:
-                writer = csv.DictWriter(f, fieldnames=timing_stats.keys())
-
-                if write_header:
-                    writer.writeheader()
-
-                writer.writerow(timing_stats)
-
->>>>>>> 75931c0 ( logging)
             return Move(*action)
 
-
         except Exception:
-            import traceback, sys
             traceback.print_exc(file=sys.stderr)
 
             if self.stats_path is not None:
@@ -219,7 +219,6 @@ class HexZeroAgent(AgentBase):
                 for tile in row:
                     if tile.colour is None:
                         return Move(tile.x, tile.y)
-
 
         finally:
             if self.stats_path is not None:
@@ -236,7 +235,6 @@ class HexZeroAgent(AgentBase):
                 try:
                     self._save_stats()
                 except OSError:
-                    import traceback
                     traceback.print_exc()
 
     def should_swap(self, game, nnet):

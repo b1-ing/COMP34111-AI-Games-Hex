@@ -8,11 +8,8 @@ import json
 from pathlib import Path
 from functools import lru_cache
 from random import choice
-<<<<<<< HEAD
 OPENING_BOOK_PATH = Path(__file__).parent / "opening_book.json"
 
-=======
->>>>>>> 3c907e6 (added avg move time calculation for 10 games)
 
 EMPTY, RED_ID, BLUE_ID = 0, 1, 2
 
@@ -185,12 +182,8 @@ def predict_arrays(boards, players, nnet):
 
     return policies.reshape(-1, n*n), values
 
-<<<<<<< HEAD
 
 
-=======
-OPENING_BOOK_PATH = Path(__file__).parent / "opening_book.json"
->>>>>>> 3c907e6 (added avg move time calculation for 10 games)
 
 
 @lru_cache(maxsize=1)
@@ -211,10 +204,7 @@ def load_opening_book():
 
 def get_opening_move():
     opening_moves, _ = load_opening_book()
-<<<<<<< HEAD
 
-=======
->>>>>>> 3c907e6 (added avg move time calculation for 10 games)
     return choice(opening_moves)
 
 
