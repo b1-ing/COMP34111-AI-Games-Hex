@@ -1,4 +1,3 @@
-
 # implementing generalised mcts based on the alphazero pseudocode
 # source: https://gist.github.com/erenon/cb42f6656e5e04e854e6f44a7ac54023
 
@@ -9,7 +8,6 @@ from math import log, sqrt
 from agents.Group004.game_state import Hex
 from agents.Group004.inference import predict_batch
 from src.Colour import Colour
-from time import perf_counter
 
 # hyperparameters, now lives in config.py
 c_base = 19652
@@ -19,10 +17,6 @@ DIRICHLET_ALPHA = 0.1   # todo: tune
 EXPLORATION_FRACTION = 0.25
 NUM_SIMULATIONS = 800
 VIRTUAL_LOSS = 1
-
-# Timing counters
-inference_time = 0.0
-inference_calls = 0
 
 
 def apply_virtual_loss(path, sign):
@@ -76,14 +70,7 @@ def select_child(node: Node):
 
 def evaluate(node, game, nnet):
     # no softmax as predict_batch does this
-    global inference_time, inference_calls
-
-    start = perf_counter()
-
     policies, values = predict_batch([game], nnet)
-
-    inference_time += perf_counter() - start
-    inference_calls += 1
 
     expand(node, game, policies[0])
     return float(values[0])
@@ -159,13 +146,6 @@ def select_leaf(root, game):
 
 
 def run_mcts(cfg, game, nnet, training=False):
-    global inference_time, inference_calls
-
-    inference_time = 0.0
-    inference_calls = 0
-
-    mcts_start = perf_counter()
-
     root = Node(0)
     evaluate(root, game, nnet)
 
@@ -197,16 +177,6 @@ def run_mcts(cfg, game, nnet, training=False):
     action = select_action(
         game, root, training, temp_moves
     )
-
-    # Record sequential MCTS timing
-    total_mcts_time = perf_counter() - mcts_start
-
-    root.timing = {
-        "total_mcts_time": total_mcts_time,
-        "inference_time": inference_time,
-        "exclusive_mcts_time": total_mcts_time - inference_time,
-        "inference_calls": inference_calls
-    }
 
     return action, root
 
@@ -254,13 +224,7 @@ def run_mcts_batched(cfg, game, nnet, batch_size=16, root=None):
         if not leaves:
             continue
 
-        # Measure batched neural network inference
-        inference_start = perf_counter()
-
         policies, values = predict_batch(games, nnet)
-
-        inference_time += perf_counter() - inference_start
-        inference_calls += 1
 
         for path, leaf, leaf_game, policy, value in zip(
             paths, leaves, games, policies, values
@@ -270,15 +234,5 @@ def run_mcts_batched(cfg, game, nnet, batch_size=16, root=None):
             backpropagate(path, -float(value))
 
     action = select_action(game, root, training=False)
-
-    # Record batched MCTS timing
-    total_mcts_time = perf_counter() - mcts_start
-
-    root.timing = {
-        "total_mcts_time": total_mcts_time,
-        "inference_time": inference_time,
-        "exclusive_mcts_time": total_mcts_time - inference_time,
-        "inference_calls": inference_calls
-    }
 
     return action, root
