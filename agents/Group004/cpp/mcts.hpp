@@ -45,7 +45,7 @@ namespace hex {
             int  best_action() const;
             std::vector<int> visit_counts() const;
             int  simulations_done() const { return done_; }
-            const Hex& pending_game(int i) const { return pending_[i].game; }
+            void write_batch(int8_t* boards, int8_t* players) const;
 
         private:
             struct Pending {

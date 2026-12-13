@@ -147,4 +147,12 @@ bool MCTS::is_pending(const Node* node) const {
     return false;
 }
 
+void MCTS::write_batch(int8_t* boards, int8_t* players) const {
+    for (size_t i = 0; i < pending_.size(); ++i) {
+        const Hex& g = pending_[i].game;
+        std::copy(g.board.begin(), g.board.end(), boards + i * CELLS);
+        players[i] = g.current_player;
+    }
+}
+
 }

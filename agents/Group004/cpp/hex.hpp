@@ -39,10 +39,12 @@ namespace hex {
             bool swap_available = false;
 
             static bool check_valid_cell(int r, int c);
+            static Hex from_board(const int8_t* board, int current_player);
             bool is_valid_move(int r, int c) const;
             bool detect_winner(int8_t color);
             void make_move(int r, int c);               //contains make_move now
             void swap();
+            
         
         private:
             UnionFind p1_groups;

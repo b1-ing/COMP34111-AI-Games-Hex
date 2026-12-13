@@ -81,8 +81,23 @@ namespace hex {
     else current_player = opposite(current_player);
 
     swap_available = (number_of_moves == 1 && winner == EMPTY);
-    
+
     //no need to return true
+}
+
+Hex Hex::from_board(const int8_t* board, int current_player) {
+    if (current_player != RED && current_player != BLUE)
+        throw std::invalid_argument("current_player must be 1 (red) or 2 (blue)");
+    Hex game;
+    for (int i = 0; i < CELLS; ++i) {
+        if (board[i] == EMPTY) continue;
+        if (board[i] != RED && board[i] != BLUE)
+            throw std::invalid_argument("board values must be 0, 1 or 2");
+        game.current_player = board[i];
+        game.make_move(i / SIZE, i % SIZE);
+    }
+    game.current_player = static_cast<int8_t>(current_player);
+    return game;
 }
 
 }  // namespace hex
