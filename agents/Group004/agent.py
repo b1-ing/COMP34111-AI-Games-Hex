@@ -16,8 +16,8 @@ from agents.Group004.inference import (
     get_opening_move,
     should_swap_opening
 )
-from agents.Group004.mcts_new import run_mcts, run_mcts_batched
-from agents.Group004.tactics import tactical_move
+from agents.Group004.mcts_new import run_mcts
+from agents.Group004.mcts_fast import run_mcts_batched
 
 import csv
 import json

@@ -14,8 +14,8 @@ class HexConfig(object):
     blocks: int = 6
 
     # MCTS
-    num_simulations: int = 200  # per move in self-play
-    c_puct: float = 1.5
+    num_simulations: int = 800  # per move in self-play
+    c_puct: float = 1.25
     dirichlet_alpha: float = 0.1  # roughly 10 / number of legal moves
     dirichlet_frac: float = 0.25  # how much noise is mixed into the root priors
     temp_moves: int = 12  # sample moves for this many plies, then play the best
