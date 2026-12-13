@@ -3,7 +3,7 @@
 #SBATCH -p gpuL
 #SBATCH --gres=gpu:1
 #SBATCH -n 1
-#SBATCH -c 12
+#SBATCH -c 16
 #SBATCH --mem=32G
 #SBATCH -t 0-6
 #SBATCH --output=/mnt/iusers01/fse-ugpgt01/compsci01/x77599jl/COMP34111-AI-Games-Hex/runs/hex_train_exp/slurm_%j.out
@@ -30,7 +30,7 @@ if [ ! -f runs/11x11_exp/state.json ]; then
     fi
 fi
 
-python -u -m agents.Group004.training.coach --config 11x11_exp --resume --rounds 3000 \
+python -u -m agents.Group004.training.coach --config 11x11_exp --resume --rounds 4000 \
     >> $OUT/train.log 2>&1
 rc=$?
 echo "$(date '+%F %T') job $SLURM_JOB_ID coach exit code: $rc" | tee -a $OUT/train.log
