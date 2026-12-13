@@ -1,0 +1,30 @@
+============================================================
+OPENING BOOK BENCHMARK
+============================================================
+Games attempted: 20
+
+--- RED ---
+Valid games: 10
+Win-rate book wins: 2
+Original book wins: 8
+Unresolved games: 0
+Win-rate book win rate: 20.0%
+Original book win rate: 80.0%
+
+--- BLUE ---
+Valid games: 10
+Win-rate book wins: 6
+Original book wins: 4
+Unresolved games: 0
+Win-rate book win rate: 60.0%
+Original book win rate: 40.0%
+
+--- OVERALL ---
+Valid games: 20
+Win-rate book wins: 8
+Original book wins: 12
+Unresolved games: 0
+Win-rate book win rate: 40.0%
+Original book win rate: 60.0%
+
+Total execution time: 30.77 minutes
