@@ -3,14 +3,14 @@
 Games completed: 10
 Total searches recorded: 141
 
-Average NN inference time: 0.4003 s
-Average exclusive MCTS time: 0.1944 s
-Average total search time: 0.5948 s
+Average NN inference time: 0.4384 s
+Average exclusive MCTS time: 0.2076 s
+Average total search time: 0.6460 s
 
-Neural network contribution: 67.31%
-Exclusive MCTS contribution: 32.69%
+Neural network contribution: 67.87%
+Exclusive MCTS contribution: 32.13%
 
-NN standard deviation: 0.0584 s
-MCTS standard deviation: 0.0352 s
+NN standard deviation: 0.0827 s
+MCTS standard deviation: 0.0388 s
 Average NN calls per search: 39.54
 =============================

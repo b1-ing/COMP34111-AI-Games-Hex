@@ -18,6 +18,8 @@ from agents.Group004.inference import (
 )
 from agents.Group004.mcts_new import run_mcts
 from agents.Group004.mcts_fast import run_mcts_batched
+from agents.Group004.tactics import tactical_move
+
 
 import csv
 import json
