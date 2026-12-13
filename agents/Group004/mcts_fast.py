@@ -38,7 +38,8 @@ def run_mcts_batched(cfg, game, nnet, batch_size=16):
     action = tree.best_action()                                  # select_action(training=False)
 
     total = perf_counter() - start
-    root = SimpleNamespace(timing={
+    #BELOW children={} is to deal with no tree reuse!!!
+    root = SimpleNamespace( children={}, timing={
         "total_mcts_time": total,
         "inference_time": inference_time,
         "exclusive_mcts_time": total - inference_time,
