@@ -136,10 +136,13 @@ def run_mcts(cfg, game, nnet, training=False):
 
 
 
-def run_mcts_batched(cfg, game, nnet, batch_size=16):
-    root = Node(0)
-    evaluate(root, game, nnet)
-    done = 0
+def run_mcts_batched(cfg, game, nnet, batch_size=16, root=None):
+    if root is None:
+        root = Node(0)
+    if not root.expanded():
+        evaluate(root, game, nnet)
+    done = sum(child.visit_count for child in root.children.values())
+
     while done < cfg.num_simulations:
         paths, leaves, games = [], [], []
         seen = set()

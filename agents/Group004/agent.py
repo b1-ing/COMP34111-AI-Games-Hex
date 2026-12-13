@@ -43,8 +43,11 @@ class HexZeroAgent(AgentBase):
         self.nnet.load_state_dict(ckpt["net"])
         self.nnet.eval()
         self.cfg = SimpleNamespace(num_simulations=SIMS)
+        self.reply_tree=None
 
     def make_move(self, turn: int, board: Board, opp_move: Move | None) -> Move:
+        previous_tree=self.reply_tree
+        self.reply_tree=None
         try:
             # P1: Select a precomputed opening move
             if turn == 1:
@@ -63,7 +66,15 @@ class HexZeroAgent(AgentBase):
                 return Move(*quick)
 
             # Normal MCTS search
-            action, _ = run_mcts_batched(self.cfg, game, self.nnet, batch_size=16)
+            root=None
+            if previous_tree is not None:
+                # if not none, we will resuse the search tree.
+                root=previous_tree.children.get(opp)
+
+            action, root = run_mcts_batched(self.cfg, game, self.nnet, batch_size=16, root=root)
+
+            # save the MCTS search tree.
+            self.reply_tree=root.children[action]
 
             return Move(*action)
 
