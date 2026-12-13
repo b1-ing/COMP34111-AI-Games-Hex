@@ -13,27 +13,10 @@ using FloatArray = py::array_t<float, py::array::c_style | py::array::forcecast>
 using Int8Array  = py::array_t<int8_t, py::array::c_style | py::array::forcecast>;
 
 
-//building c++ hex from board
-static hex::Hex hex_from_board(const Int8Array& board, int current_player) {
-    //validation
+static const int8_t* board_ptr(const Int8Array& board) {
     if (board.ndim() != 2 || board.shape(0) != hex::SIZE || board.shape(1) != hex::SIZE)
-            throw std::invalid_argument("board must have shape (11, 11)");
-    if (current_player != hex::RED && current_player != hex::BLUE)
-            throw std::invalid_argument("current_player must be 1 (red) or 2 (blue)");
-
-    hex::Hex g;
-    const int8_t* b = board.data();
-
-    const int8_t* b = board.data();
-    for (int i = 0; i < hex::CELLS; ++i) {
-        if (b[i] == hex::EMPTY) continue;
-        if (b[i] != hex::RED && b[i] != hex::BLUE) throw std::invalid_argument("board values must be 0, 1 or 2");
-        g.current_player = b[i];
-        g.make_move(i / hex::SIZE, i % hex::SIZE);
-    }
-    g.current_player = static_cast<int8_t>(current_player);
-    return g;
-
+        throw std::invalid_argument("board must have shape (11, 11)");
+    return board.data();
 }
 
 PYBIND11_MODULE(hexmcts, m) {
@@ -45,8 +28,11 @@ PYBIND11_MODULE(hexmcts, m) {
     //CLASS FOR TESTING - TODO REMOVE FOR SUBMISSION
     py::class_<hex::Hex>(m, "Hex")
         .def(py::init<>())
-        .def_static("from_board", &hex_from_board, py::arg("board"), py::arg("current_player"))
-        .def("make_move", [](hex::Hex& g, int r, int c) { g.make_move(r, c); })
+        .def_static("from_board", [](const Int8Array& board, int current_player) {
+            return hex::Hex::from_board(board_ptr(board), current_player);
+            }, py::arg("board"), py::arg("current_player"))
+            .def("make_move", [](hex::Hex& g, int r, int c) { g.make_move(r, c); })
+        
         .def("is_valid_move", &hex::Hex::is_valid_move)
         .def("clone", [](const hex::Hex& g) { return hex::Hex(g); })
         .def_readwrite("current_player", &hex::Hex::current_player)

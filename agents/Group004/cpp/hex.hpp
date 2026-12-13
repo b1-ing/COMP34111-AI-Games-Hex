@@ -49,6 +49,6 @@ namespace hex {
         private:
             UnionFind p1_groups;
             UnionFind p2_groups;
-    }
+    };
 
 }
