@@ -1,0 +1,4537 @@
+{
+  "opening_moves": [
+    [
+      5,
+      0
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "swap_positions": [
+    [
+      1,
+      9
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      1
+    ]
+  ],
+  "evaluations": [
+    {
+      "move": [
+        0,
+        0
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 19,
+        "blue_wins": 31,
+        "red_win_rate": 0.38,
+        "blue_win_rate": 0.62,
+        "red_win_rate_95pct_wilson": [
+          0.25862789310193596,
+          0.5184955306900703
+        ],
+        "p1_worst_case_win_rate": 0.38,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.38,
+      "blue_win_rate": 0.62,
+      "p1_worst_case_win_rate": 0.38,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        0,
+        0
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        0,
+        1
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        1
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        0,
+        2
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 2,
+        "blue_wins": 18,
+        "red_win_rate": 0.1,
+        "blue_win_rate": 0.9,
+        "red_win_rate_95pct_wilson": [
+          0.027866481213768224,
+          0.3010336452284873
+        ],
+        "p1_worst_case_win_rate": 0.1,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.1,
+      "blue_win_rate": 0.9,
+      "p1_worst_case_win_rate": 0.1,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        2
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        0,
+        3
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 6,
+        "blue_wins": 14,
+        "red_win_rate": 0.3,
+        "blue_win_rate": 0.7,
+        "red_win_rate_95pct_wilson": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "p1_worst_case_win_rate": 0.3,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.3,
+      "blue_win_rate": 0.7,
+      "p1_worst_case_win_rate": 0.3,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        3
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        0,
+        4
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 14,
+        "blue_wins": 36,
+        "red_win_rate": 0.28,
+        "blue_win_rate": 0.72,
+        "red_win_rate_95pct_wilson": [
+          0.17474170665911232,
+          0.4166512369595657
+        ],
+        "p1_worst_case_win_rate": 0.28,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.28,
+      "blue_win_rate": 0.72,
+      "p1_worst_case_win_rate": 0.28,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        0,
+        4
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        0,
+        5
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 8,
+        "blue_wins": 42,
+        "red_win_rate": 0.16,
+        "blue_win_rate": 0.84,
+        "red_win_rate_95pct_wilson": [
+          0.08337420678033404,
+          0.2851421606303499
+        ],
+        "p1_worst_case_win_rate": 0.16,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.16,
+      "blue_win_rate": 0.84,
+      "p1_worst_case_win_rate": 0.16,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        0,
+        5
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        0,
+        6
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 3,
+        "blue_wins": 17,
+        "red_win_rate": 0.15,
+        "blue_win_rate": 0.85,
+        "red_win_rate_95pct_wilson": [
+          0.052368745896216595,
+          0.36041886474075696
+        ],
+        "p1_worst_case_win_rate": 0.15,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.15,
+      "blue_win_rate": 0.85,
+      "p1_worst_case_win_rate": 0.15,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        6
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        0,
+        7
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        7
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        0,
+        8
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        8
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        0,
+        9
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 6,
+        "blue_wins": 14,
+        "red_win_rate": 0.3,
+        "blue_win_rate": 0.7,
+        "red_win_rate_95pct_wilson": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "p1_worst_case_win_rate": 0.3,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.3,
+      "blue_win_rate": 0.7,
+      "p1_worst_case_win_rate": 0.3,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        9
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        0,
+        10
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 9,
+        "blue_wins": 11,
+        "red_win_rate": 0.45,
+        "blue_win_rate": 0.55,
+        "red_win_rate_95pct_wilson": [
+          0.2581978582556243,
+          0.6579146575496577
+        ],
+        "p1_worst_case_win_rate": 0.45,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 22,
+        "blue_wins": 28,
+        "red_win_rate": 0.44,
+        "blue_win_rate": 0.56,
+        "red_win_rate_95pct_wilson": [
+          0.3116219921125717,
+          0.5769397197834315
+        ],
+        "p1_worst_case_win_rate": 0.44,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.44,
+      "blue_win_rate": 0.56,
+      "p1_worst_case_win_rate": 0.44,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        0,
+        10
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        1,
+        0
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 8,
+        "blue_wins": 12,
+        "red_win_rate": 0.4,
+        "blue_win_rate": 0.6,
+        "red_win_rate_95pct_wilson": [
+          0.21880653237281705,
+          0.6134184992377469
+        ],
+        "p1_worst_case_win_rate": 0.4,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 18,
+        "blue_wins": 32,
+        "red_win_rate": 0.36,
+        "blue_win_rate": 0.64,
+        "red_win_rate_95pct_wilson": [
+          0.24138749651846741,
+          0.49858983123887307
+        ],
+        "p1_worst_case_win_rate": 0.36,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.36,
+      "blue_win_rate": 0.64,
+      "p1_worst_case_win_rate": 0.36,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        1,
+        0
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        1,
+        1
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        1
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        1,
+        2
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        2
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        1,
+        3
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        3
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        1,
+        4
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 6,
+        "blue_wins": 14,
+        "red_win_rate": 0.3,
+        "blue_win_rate": 0.7,
+        "red_win_rate_95pct_wilson": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "p1_worst_case_win_rate": 0.3,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.3,
+      "blue_win_rate": 0.7,
+      "p1_worst_case_win_rate": 0.3,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        4
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        1,
+        5
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 2,
+        "blue_wins": 18,
+        "red_win_rate": 0.1,
+        "blue_win_rate": 0.9,
+        "red_win_rate_95pct_wilson": [
+          0.027866481213768224,
+          0.3010336452284873
+        ],
+        "p1_worst_case_win_rate": 0.1,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.1,
+      "blue_win_rate": 0.9,
+      "p1_worst_case_win_rate": 0.1,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        5
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        1,
+        6
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        6
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        1,
+        7
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        7
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        1,
+        8
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 6,
+        "blue_wins": 14,
+        "red_win_rate": 0.3,
+        "blue_win_rate": 0.7,
+        "red_win_rate_95pct_wilson": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "p1_worst_case_win_rate": 0.3,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.3,
+      "blue_win_rate": 0.7,
+      "p1_worst_case_win_rate": 0.3,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        8
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        1,
+        9
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 10,
+        "blue_wins": 10,
+        "red_win_rate": 0.5,
+        "blue_win_rate": 0.5,
+        "red_win_rate_95pct_wilson": [
+          0.2992980081982123,
+          0.7007019918017877
+        ],
+        "p1_worst_case_win_rate": 0.5,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 39,
+        "blue_wins": 11,
+        "red_win_rate": 0.78,
+        "blue_win_rate": 0.21999999999999997,
+        "red_win_rate_95pct_wilson": [
+          0.6475845041874634,
+          0.8724608402978559
+        ],
+        "p1_worst_case_win_rate": 0.21999999999999997,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.78,
+      "blue_win_rate": 0.21999999999999997,
+      "p1_worst_case_win_rate": 0.21999999999999997,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        1,
+        9
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        1,
+        10
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        10
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        2,
+        0
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        0
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        2,
+        1
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 11,
+        "blue_wins": 9,
+        "red_win_rate": 0.55,
+        "blue_win_rate": 0.44999999999999996,
+        "red_win_rate_95pct_wilson": [
+          0.34208534245034233,
+          0.7418021417443759
+        ],
+        "p1_worst_case_win_rate": 0.44999999999999996,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 37,
+        "blue_wins": 13,
+        "red_win_rate": 0.74,
+        "blue_win_rate": 0.26,
+        "red_win_rate_95pct_wilson": [
+          0.6044684273515117,
+          0.8412847250644762
+        ],
+        "p1_worst_case_win_rate": 0.26,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.74,
+      "blue_win_rate": 0.26,
+      "p1_worst_case_win_rate": 0.26,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        2,
+        1
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        2,
+        2
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        2
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        2,
+        3
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        3
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        2,
+        4
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 9,
+        "blue_wins": 11,
+        "red_win_rate": 0.45,
+        "blue_win_rate": 0.55,
+        "red_win_rate_95pct_wilson": [
+          0.2581978582556243,
+          0.6579146575496577
+        ],
+        "p1_worst_case_win_rate": 0.45,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 26,
+        "blue_wins": 24,
+        "red_win_rate": 0.52,
+        "blue_win_rate": 0.48,
+        "red_win_rate_95pct_wilson": [
+          0.38511744890044614,
+          0.6520286471342196
+        ],
+        "p1_worst_case_win_rate": 0.48,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.52,
+      "blue_win_rate": 0.48,
+      "p1_worst_case_win_rate": 0.48,
+      "should_swap": true,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        2,
+        4
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        2,
+        5
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 3,
+        "blue_wins": 17,
+        "red_win_rate": 0.15,
+        "blue_win_rate": 0.85,
+        "red_win_rate_95pct_wilson": [
+          0.052368745896216595,
+          0.36041886474075696
+        ],
+        "p1_worst_case_win_rate": 0.15,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.15,
+      "blue_win_rate": 0.85,
+      "p1_worst_case_win_rate": 0.15,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        5
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        2,
+        6
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 1,
+        "blue_wins": 19,
+        "red_win_rate": 0.05,
+        "blue_win_rate": 0.95,
+        "red_win_rate_95pct_wilson": [
+          0.008881448800795402,
+          0.23613119344674205
+        ],
+        "p1_worst_case_win_rate": 0.05,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.05,
+      "blue_win_rate": 0.95,
+      "p1_worst_case_win_rate": 0.05,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        6
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        2,
+        7
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 9,
+        "blue_wins": 11,
+        "red_win_rate": 0.45,
+        "blue_win_rate": 0.55,
+        "red_win_rate_95pct_wilson": [
+          0.2581978582556243,
+          0.6579146575496577
+        ],
+        "p1_worst_case_win_rate": 0.45,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 26,
+        "blue_wins": 24,
+        "red_win_rate": 0.52,
+        "blue_win_rate": 0.48,
+        "red_win_rate_95pct_wilson": [
+          0.38511744890044614,
+          0.6520286471342196
+        ],
+        "p1_worst_case_win_rate": 0.48,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.52,
+      "blue_win_rate": 0.48,
+      "p1_worst_case_win_rate": 0.48,
+      "should_swap": true,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        2,
+        7
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        2,
+        8
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 19,
+        "blue_wins": 1,
+        "red_win_rate": 0.95,
+        "blue_win_rate": 0.050000000000000044,
+        "red_win_rate_95pct_wilson": [
+          0.763868806553258,
+          0.9911185511992047
+        ],
+        "p1_worst_case_win_rate": 0.050000000000000044,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.95,
+      "blue_win_rate": 0.050000000000000044,
+      "p1_worst_case_win_rate": 0.050000000000000044,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        8
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        2,
+        9
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 6,
+        "blue_wins": 14,
+        "red_win_rate": 0.3,
+        "blue_win_rate": 0.7,
+        "red_win_rate_95pct_wilson": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "p1_worst_case_win_rate": 0.3,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.3,
+      "blue_win_rate": 0.7,
+      "p1_worst_case_win_rate": 0.3,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        9
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        2,
+        10
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 19,
+        "blue_wins": 31,
+        "red_win_rate": 0.38,
+        "blue_win_rate": 0.62,
+        "red_win_rate_95pct_wilson": [
+          0.25862789310193596,
+          0.5184955306900703
+        ],
+        "p1_worst_case_win_rate": 0.38,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.38,
+      "blue_win_rate": 0.62,
+      "p1_worst_case_win_rate": 0.38,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        2,
+        10
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        3,
+        0
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        0
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        3,
+        1
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 29,
+        "blue_wins": 21,
+        "red_win_rate": 0.58,
+        "blue_win_rate": 0.42000000000000004,
+        "red_win_rate_95pct_wilson": [
+          0.4423344176857823,
+          0.7062499664528802
+        ],
+        "p1_worst_case_win_rate": 0.42000000000000004,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.58,
+      "blue_win_rate": 0.42000000000000004,
+      "p1_worst_case_win_rate": 0.42000000000000004,
+      "should_swap": true,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        3,
+        1
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        3,
+        2
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 16,
+        "blue_wins": 4,
+        "red_win_rate": 0.8,
+        "blue_win_rate": 0.19999999999999996,
+        "red_win_rate_95pct_wilson": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "p1_worst_case_win_rate": 0.19999999999999996,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.8,
+      "blue_win_rate": 0.19999999999999996,
+      "p1_worst_case_win_rate": 0.19999999999999996,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        2
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        3,
+        3
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        3
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        3,
+        4
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 18,
+        "blue_wins": 2,
+        "red_win_rate": 0.9,
+        "blue_win_rate": 0.09999999999999998,
+        "red_win_rate_95pct_wilson": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "p1_worst_case_win_rate": 0.09999999999999998,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.9,
+      "blue_win_rate": 0.09999999999999998,
+      "p1_worst_case_win_rate": 0.09999999999999998,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        4
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        3,
+        5
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        5
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        3,
+        6
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        6
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        3,
+        7
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 18,
+        "blue_wins": 2,
+        "red_win_rate": 0.9,
+        "blue_win_rate": 0.09999999999999998,
+        "red_win_rate_95pct_wilson": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "p1_worst_case_win_rate": 0.09999999999999998,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.9,
+      "blue_win_rate": 0.09999999999999998,
+      "p1_worst_case_win_rate": 0.09999999999999998,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        7
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        3,
+        8
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 16,
+        "blue_wins": 4,
+        "red_win_rate": 0.8,
+        "blue_win_rate": 0.19999999999999996,
+        "red_win_rate_95pct_wilson": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "p1_worst_case_win_rate": 0.19999999999999996,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.8,
+      "blue_win_rate": 0.19999999999999996,
+      "p1_worst_case_win_rate": 0.19999999999999996,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        8
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        3,
+        9
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 11,
+        "blue_wins": 9,
+        "red_win_rate": 0.55,
+        "blue_win_rate": 0.44999999999999996,
+        "red_win_rate_95pct_wilson": [
+          0.34208534245034233,
+          0.7418021417443759
+        ],
+        "p1_worst_case_win_rate": 0.44999999999999996,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 38,
+        "blue_wins": 12,
+        "red_win_rate": 0.76,
+        "blue_win_rate": 0.24,
+        "red_win_rate_95pct_wilson": [
+          0.6258731624205708,
+          0.8570260860300828
+        ],
+        "p1_worst_case_win_rate": 0.24,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.76,
+      "blue_win_rate": 0.24,
+      "p1_worst_case_win_rate": 0.24,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        3,
+        9
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        3,
+        10
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 6,
+        "blue_wins": 14,
+        "red_win_rate": 0.3,
+        "blue_win_rate": 0.7,
+        "red_win_rate_95pct_wilson": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "p1_worst_case_win_rate": 0.3,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.3,
+      "blue_win_rate": 0.7,
+      "p1_worst_case_win_rate": 0.3,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        10
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        4,
+        0
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        0
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        4,
+        1
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 33,
+        "blue_wins": 17,
+        "red_win_rate": 0.66,
+        "blue_win_rate": 0.33999999999999997,
+        "red_win_rate_95pct_wilson": [
+          0.521538260502326,
+          0.7756305077749992
+        ],
+        "p1_worst_case_win_rate": 0.33999999999999997,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.66,
+      "blue_win_rate": 0.33999999999999997,
+      "p1_worst_case_win_rate": 0.33999999999999997,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        4,
+        1
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        4,
+        2
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        2
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        4,
+        3
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 18,
+        "blue_wins": 2,
+        "red_win_rate": 0.9,
+        "blue_win_rate": 0.09999999999999998,
+        "red_win_rate_95pct_wilson": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "p1_worst_case_win_rate": 0.09999999999999998,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.9,
+      "blue_win_rate": 0.09999999999999998,
+      "p1_worst_case_win_rate": 0.09999999999999998,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        3
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        4,
+        4
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        4
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        4,
+        5
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 16,
+        "blue_wins": 4,
+        "red_win_rate": 0.8,
+        "blue_win_rate": 0.19999999999999996,
+        "red_win_rate_95pct_wilson": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "p1_worst_case_win_rate": 0.19999999999999996,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.8,
+      "blue_win_rate": 0.19999999999999996,
+      "p1_worst_case_win_rate": 0.19999999999999996,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        5
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        4,
+        6
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 18,
+        "blue_wins": 2,
+        "red_win_rate": 0.9,
+        "blue_win_rate": 0.09999999999999998,
+        "red_win_rate_95pct_wilson": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "p1_worst_case_win_rate": 0.09999999999999998,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.9,
+      "blue_win_rate": 0.09999999999999998,
+      "p1_worst_case_win_rate": 0.09999999999999998,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        6
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        4,
+        7
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 16,
+        "blue_wins": 4,
+        "red_win_rate": 0.8,
+        "blue_win_rate": 0.19999999999999996,
+        "red_win_rate_95pct_wilson": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "p1_worst_case_win_rate": 0.19999999999999996,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.8,
+      "blue_win_rate": 0.19999999999999996,
+      "p1_worst_case_win_rate": 0.19999999999999996,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        7
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        4,
+        8
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        8
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        4,
+        9
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 30,
+        "blue_wins": 20,
+        "red_win_rate": 0.6,
+        "blue_win_rate": 0.4,
+        "red_win_rate_95pct_wilson": [
+          0.4618143774758936,
+          0.7239161026974346
+        ],
+        "p1_worst_case_win_rate": 0.4,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.6,
+      "blue_win_rate": 0.4,
+      "p1_worst_case_win_rate": 0.4,
+      "should_swap": true,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        4,
+        9
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        4,
+        10
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        10
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        5,
+        0
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 9,
+        "blue_wins": 11,
+        "red_win_rate": 0.45,
+        "blue_win_rate": 0.55,
+        "red_win_rate_95pct_wilson": [
+          0.2581978582556243,
+          0.6579146575496577
+        ],
+        "p1_worst_case_win_rate": 0.45,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 25,
+        "blue_wins": 25,
+        "red_win_rate": 0.5,
+        "blue_win_rate": 0.5,
+        "red_win_rate_95pct_wilson": [
+          0.3664451431682858,
+          0.6335548568317142
+        ],
+        "p1_worst_case_win_rate": 0.5,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.5,
+      "blue_win_rate": 0.5,
+      "p1_worst_case_win_rate": 0.5,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        5,
+        0
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        5,
+        1
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 15,
+        "blue_wins": 5,
+        "red_win_rate": 0.75,
+        "blue_win_rate": 0.25,
+        "red_win_rate_95pct_wilson": [
+          0.531299122381256,
+          0.8881382985923343
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.75,
+      "blue_win_rate": 0.25,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        5,
+        1
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        5,
+        2
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 13,
+        "blue_wins": 7,
+        "red_win_rate": 0.65,
+        "blue_win_rate": 0.35,
+        "red_win_rate_95pct_wilson": [
+          0.43285427668523624,
+          0.818808175898918
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.65,
+      "blue_win_rate": 0.35,
+      "p1_worst_case_win_rate": 0.35,
+      "should_swap": true,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        5,
+        2
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        5,
+        3
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 14,
+        "blue_wins": 6,
+        "red_win_rate": 0.7,
+        "blue_win_rate": 0.30000000000000004,
+        "red_win_rate_95pct_wilson": [
+          0.4810271816464765,
+          0.8545227551323956
+        ],
+        "p1_worst_case_win_rate": 0.30000000000000004,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.7,
+      "blue_win_rate": 0.30000000000000004,
+      "p1_worst_case_win_rate": 0.30000000000000004,
+      "should_swap": true,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        5,
+        3
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        5,
+        4
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 18,
+        "blue_wins": 2,
+        "red_win_rate": 0.9,
+        "blue_win_rate": 0.09999999999999998,
+        "red_win_rate_95pct_wilson": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "p1_worst_case_win_rate": 0.09999999999999998,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.9,
+      "blue_win_rate": 0.09999999999999998,
+      "p1_worst_case_win_rate": 0.09999999999999998,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        5,
+        4
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        5,
+        5
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        5,
+        5
+      ],
+      "mirrored": false
+    },
+    {
+      "move": [
+        5,
+        6
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 18,
+        "blue_wins": 2,
+        "red_win_rate": 0.9,
+        "blue_win_rate": 0.09999999999999998,
+        "red_win_rate_95pct_wilson": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "p1_worst_case_win_rate": 0.09999999999999998,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.9,
+      "blue_win_rate": 0.09999999999999998,
+      "p1_worst_case_win_rate": 0.09999999999999998,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        5,
+        4
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        5,
+        7
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 14,
+        "blue_wins": 6,
+        "red_win_rate": 0.7,
+        "blue_win_rate": 0.30000000000000004,
+        "red_win_rate_95pct_wilson": [
+          0.4810271816464765,
+          0.8545227551323956
+        ],
+        "p1_worst_case_win_rate": 0.30000000000000004,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.7,
+      "blue_win_rate": 0.30000000000000004,
+      "p1_worst_case_win_rate": 0.30000000000000004,
+      "should_swap": true,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        5,
+        3
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        5,
+        8
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 13,
+        "blue_wins": 7,
+        "red_win_rate": 0.65,
+        "blue_win_rate": 0.35,
+        "red_win_rate_95pct_wilson": [
+          0.43285427668523624,
+          0.818808175898918
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.65,
+      "blue_win_rate": 0.35,
+      "p1_worst_case_win_rate": 0.35,
+      "should_swap": true,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        5,
+        2
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        5,
+        9
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 15,
+        "blue_wins": 5,
+        "red_win_rate": 0.75,
+        "blue_win_rate": 0.25,
+        "red_win_rate_95pct_wilson": [
+          0.531299122381256,
+          0.8881382985923343
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.75,
+      "blue_win_rate": 0.25,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        5,
+        1
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        5,
+        10
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 9,
+        "blue_wins": 11,
+        "red_win_rate": 0.45,
+        "blue_win_rate": 0.55,
+        "red_win_rate_95pct_wilson": [
+          0.2581978582556243,
+          0.6579146575496577
+        ],
+        "p1_worst_case_win_rate": 0.45,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 25,
+        "blue_wins": 25,
+        "red_win_rate": 0.5,
+        "blue_win_rate": 0.5,
+        "red_win_rate_95pct_wilson": [
+          0.3664451431682858,
+          0.6335548568317142
+        ],
+        "p1_worst_case_win_rate": 0.5,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.5,
+      "blue_win_rate": 0.5,
+      "p1_worst_case_win_rate": 0.5,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        5,
+        0
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        6,
+        0
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        10
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        6,
+        1
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 30,
+        "blue_wins": 20,
+        "red_win_rate": 0.6,
+        "blue_win_rate": 0.4,
+        "red_win_rate_95pct_wilson": [
+          0.4618143774758936,
+          0.7239161026974346
+        ],
+        "p1_worst_case_win_rate": 0.4,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.6,
+      "blue_win_rate": 0.4,
+      "p1_worst_case_win_rate": 0.4,
+      "should_swap": true,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        4,
+        9
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        6,
+        2
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        8
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        6,
+        3
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 16,
+        "blue_wins": 4,
+        "red_win_rate": 0.8,
+        "blue_win_rate": 0.19999999999999996,
+        "red_win_rate_95pct_wilson": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "p1_worst_case_win_rate": 0.19999999999999996,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.8,
+      "blue_win_rate": 0.19999999999999996,
+      "p1_worst_case_win_rate": 0.19999999999999996,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        7
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        6,
+        4
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 18,
+        "blue_wins": 2,
+        "red_win_rate": 0.9,
+        "blue_win_rate": 0.09999999999999998,
+        "red_win_rate_95pct_wilson": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "p1_worst_case_win_rate": 0.09999999999999998,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.9,
+      "blue_win_rate": 0.09999999999999998,
+      "p1_worst_case_win_rate": 0.09999999999999998,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        6
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        6,
+        5
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 16,
+        "blue_wins": 4,
+        "red_win_rate": 0.8,
+        "blue_win_rate": 0.19999999999999996,
+        "red_win_rate_95pct_wilson": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "p1_worst_case_win_rate": 0.19999999999999996,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.8,
+      "blue_win_rate": 0.19999999999999996,
+      "p1_worst_case_win_rate": 0.19999999999999996,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        5
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        6,
+        6
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        4
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        6,
+        7
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 18,
+        "blue_wins": 2,
+        "red_win_rate": 0.9,
+        "blue_win_rate": 0.09999999999999998,
+        "red_win_rate_95pct_wilson": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "p1_worst_case_win_rate": 0.09999999999999998,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.9,
+      "blue_win_rate": 0.09999999999999998,
+      "p1_worst_case_win_rate": 0.09999999999999998,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        3
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        6,
+        8
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        2
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        6,
+        9
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 33,
+        "blue_wins": 17,
+        "red_win_rate": 0.66,
+        "blue_win_rate": 0.33999999999999997,
+        "red_win_rate_95pct_wilson": [
+          0.521538260502326,
+          0.7756305077749992
+        ],
+        "p1_worst_case_win_rate": 0.33999999999999997,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.66,
+      "blue_win_rate": 0.33999999999999997,
+      "p1_worst_case_win_rate": 0.33999999999999997,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        4,
+        1
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        6,
+        10
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        4,
+        0
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        7,
+        0
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 6,
+        "blue_wins": 14,
+        "red_win_rate": 0.3,
+        "blue_win_rate": 0.7,
+        "red_win_rate_95pct_wilson": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "p1_worst_case_win_rate": 0.3,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.3,
+      "blue_win_rate": 0.7,
+      "p1_worst_case_win_rate": 0.3,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        10
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        7,
+        1
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 11,
+        "blue_wins": 9,
+        "red_win_rate": 0.55,
+        "blue_win_rate": 0.44999999999999996,
+        "red_win_rate_95pct_wilson": [
+          0.34208534245034233,
+          0.7418021417443759
+        ],
+        "p1_worst_case_win_rate": 0.44999999999999996,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 38,
+        "blue_wins": 12,
+        "red_win_rate": 0.76,
+        "blue_win_rate": 0.24,
+        "red_win_rate_95pct_wilson": [
+          0.6258731624205708,
+          0.8570260860300828
+        ],
+        "p1_worst_case_win_rate": 0.24,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.76,
+      "blue_win_rate": 0.24,
+      "p1_worst_case_win_rate": 0.24,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        3,
+        9
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        7,
+        2
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 16,
+        "blue_wins": 4,
+        "red_win_rate": 0.8,
+        "blue_win_rate": 0.19999999999999996,
+        "red_win_rate_95pct_wilson": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "p1_worst_case_win_rate": 0.19999999999999996,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.8,
+      "blue_win_rate": 0.19999999999999996,
+      "p1_worst_case_win_rate": 0.19999999999999996,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        8
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        7,
+        3
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 18,
+        "blue_wins": 2,
+        "red_win_rate": 0.9,
+        "blue_win_rate": 0.09999999999999998,
+        "red_win_rate_95pct_wilson": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "p1_worst_case_win_rate": 0.09999999999999998,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.9,
+      "blue_win_rate": 0.09999999999999998,
+      "p1_worst_case_win_rate": 0.09999999999999998,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        7
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        7,
+        4
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        6
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        7,
+        5
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        5
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        7,
+        6
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 18,
+        "blue_wins": 2,
+        "red_win_rate": 0.9,
+        "blue_win_rate": 0.09999999999999998,
+        "red_win_rate_95pct_wilson": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "p1_worst_case_win_rate": 0.09999999999999998,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.9,
+      "blue_win_rate": 0.09999999999999998,
+      "p1_worst_case_win_rate": 0.09999999999999998,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        4
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        7,
+        7
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        3
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        7,
+        8
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 16,
+        "blue_wins": 4,
+        "red_win_rate": 0.8,
+        "blue_win_rate": 0.19999999999999996,
+        "red_win_rate_95pct_wilson": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "p1_worst_case_win_rate": 0.19999999999999996,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.8,
+      "blue_win_rate": 0.19999999999999996,
+      "p1_worst_case_win_rate": 0.19999999999999996,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        2
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        7,
+        9
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 29,
+        "blue_wins": 21,
+        "red_win_rate": 0.58,
+        "blue_win_rate": 0.42000000000000004,
+        "red_win_rate_95pct_wilson": [
+          0.4423344176857823,
+          0.7062499664528802
+        ],
+        "p1_worst_case_win_rate": 0.42000000000000004,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.58,
+      "blue_win_rate": 0.42000000000000004,
+      "p1_worst_case_win_rate": 0.42000000000000004,
+      "should_swap": true,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        3,
+        1
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        7,
+        10
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        3,
+        0
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        8,
+        0
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 19,
+        "blue_wins": 31,
+        "red_win_rate": 0.38,
+        "blue_win_rate": 0.62,
+        "red_win_rate_95pct_wilson": [
+          0.25862789310193596,
+          0.5184955306900703
+        ],
+        "p1_worst_case_win_rate": 0.38,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.38,
+      "blue_win_rate": 0.62,
+      "p1_worst_case_win_rate": 0.38,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        2,
+        10
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        8,
+        1
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 6,
+        "blue_wins": 14,
+        "red_win_rate": 0.3,
+        "blue_win_rate": 0.7,
+        "red_win_rate_95pct_wilson": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "p1_worst_case_win_rate": 0.3,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.3,
+      "blue_win_rate": 0.7,
+      "p1_worst_case_win_rate": 0.3,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        9
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        8,
+        2
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 19,
+        "blue_wins": 1,
+        "red_win_rate": 0.95,
+        "blue_win_rate": 0.050000000000000044,
+        "red_win_rate_95pct_wilson": [
+          0.763868806553258,
+          0.9911185511992047
+        ],
+        "p1_worst_case_win_rate": 0.050000000000000044,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.95,
+      "blue_win_rate": 0.050000000000000044,
+      "p1_worst_case_win_rate": 0.050000000000000044,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        8
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        8,
+        3
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 9,
+        "blue_wins": 11,
+        "red_win_rate": 0.45,
+        "blue_win_rate": 0.55,
+        "red_win_rate_95pct_wilson": [
+          0.2581978582556243,
+          0.6579146575496577
+        ],
+        "p1_worst_case_win_rate": 0.45,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 26,
+        "blue_wins": 24,
+        "red_win_rate": 0.52,
+        "blue_win_rate": 0.48,
+        "red_win_rate_95pct_wilson": [
+          0.38511744890044614,
+          0.6520286471342196
+        ],
+        "p1_worst_case_win_rate": 0.48,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.52,
+      "blue_win_rate": 0.48,
+      "p1_worst_case_win_rate": 0.48,
+      "should_swap": true,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        2,
+        7
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        8,
+        4
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 1,
+        "blue_wins": 19,
+        "red_win_rate": 0.05,
+        "blue_win_rate": 0.95,
+        "red_win_rate_95pct_wilson": [
+          0.008881448800795402,
+          0.23613119344674205
+        ],
+        "p1_worst_case_win_rate": 0.05,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.05,
+      "blue_win_rate": 0.95,
+      "p1_worst_case_win_rate": 0.05,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        6
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        8,
+        5
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 3,
+        "blue_wins": 17,
+        "red_win_rate": 0.15,
+        "blue_win_rate": 0.85,
+        "red_win_rate_95pct_wilson": [
+          0.052368745896216595,
+          0.36041886474075696
+        ],
+        "p1_worst_case_win_rate": 0.15,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.15,
+      "blue_win_rate": 0.85,
+      "p1_worst_case_win_rate": 0.15,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        5
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        8,
+        6
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 9,
+        "blue_wins": 11,
+        "red_win_rate": 0.45,
+        "blue_win_rate": 0.55,
+        "red_win_rate_95pct_wilson": [
+          0.2581978582556243,
+          0.6579146575496577
+        ],
+        "p1_worst_case_win_rate": 0.45,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 26,
+        "blue_wins": 24,
+        "red_win_rate": 0.52,
+        "blue_win_rate": 0.48,
+        "red_win_rate_95pct_wilson": [
+          0.38511744890044614,
+          0.6520286471342196
+        ],
+        "p1_worst_case_win_rate": 0.48,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.52,
+      "blue_win_rate": 0.48,
+      "p1_worst_case_win_rate": 0.48,
+      "should_swap": true,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        2,
+        4
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        8,
+        7
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        3
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        8,
+        8
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 17,
+        "blue_wins": 3,
+        "red_win_rate": 0.85,
+        "blue_win_rate": 0.15000000000000002,
+        "red_win_rate_95pct_wilson": [
+          0.6395811352592431,
+          0.9476312541037835
+        ],
+        "p1_worst_case_win_rate": 0.15000000000000002,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.85,
+      "blue_win_rate": 0.15000000000000002,
+      "p1_worst_case_win_rate": 0.15000000000000002,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        2
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        8,
+        9
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 11,
+        "blue_wins": 9,
+        "red_win_rate": 0.55,
+        "blue_win_rate": 0.44999999999999996,
+        "red_win_rate_95pct_wilson": [
+          0.34208534245034233,
+          0.7418021417443759
+        ],
+        "p1_worst_case_win_rate": 0.44999999999999996,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 37,
+        "blue_wins": 13,
+        "red_win_rate": 0.74,
+        "blue_win_rate": 0.26,
+        "red_win_rate_95pct_wilson": [
+          0.6044684273515117,
+          0.8412847250644762
+        ],
+        "p1_worst_case_win_rate": 0.26,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.74,
+      "blue_win_rate": 0.26,
+      "p1_worst_case_win_rate": 0.26,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        2,
+        1
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        8,
+        10
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        2,
+        0
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        9,
+        0
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        10
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        9,
+        1
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 10,
+        "blue_wins": 10,
+        "red_win_rate": 0.5,
+        "blue_win_rate": 0.5,
+        "red_win_rate_95pct_wilson": [
+          0.2992980081982123,
+          0.7007019918017877
+        ],
+        "p1_worst_case_win_rate": 0.5,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 39,
+        "blue_wins": 11,
+        "red_win_rate": 0.78,
+        "blue_win_rate": 0.21999999999999997,
+        "red_win_rate_95pct_wilson": [
+          0.6475845041874634,
+          0.8724608402978559
+        ],
+        "p1_worst_case_win_rate": 0.21999999999999997,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.78,
+      "blue_win_rate": 0.21999999999999997,
+      "p1_worst_case_win_rate": 0.21999999999999997,
+      "should_swap": true,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        1,
+        9
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        9,
+        2
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 6,
+        "blue_wins": 14,
+        "red_win_rate": 0.3,
+        "blue_win_rate": 0.7,
+        "red_win_rate_95pct_wilson": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "p1_worst_case_win_rate": 0.3,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.3,
+      "blue_win_rate": 0.7,
+      "p1_worst_case_win_rate": 0.3,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        8
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        9,
+        3
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        7
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        9,
+        4
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        6
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        9,
+        5
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 2,
+        "blue_wins": 18,
+        "red_win_rate": 0.1,
+        "blue_win_rate": 0.9,
+        "red_win_rate_95pct_wilson": [
+          0.027866481213768224,
+          0.3010336452284873
+        ],
+        "p1_worst_case_win_rate": 0.1,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.1,
+      "blue_win_rate": 0.9,
+      "p1_worst_case_win_rate": 0.1,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        5
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        9,
+        6
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 6,
+        "blue_wins": 14,
+        "red_win_rate": 0.3,
+        "blue_win_rate": 0.7,
+        "red_win_rate_95pct_wilson": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "p1_worst_case_win_rate": 0.3,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.3,
+      "blue_win_rate": 0.7,
+      "p1_worst_case_win_rate": 0.3,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        4
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        9,
+        7
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        3
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        9,
+        8
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        2
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        9,
+        9
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        1,
+        1
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        9,
+        10
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 8,
+        "blue_wins": 12,
+        "red_win_rate": 0.4,
+        "blue_win_rate": 0.6,
+        "red_win_rate_95pct_wilson": [
+          0.21880653237281705,
+          0.6134184992377469
+        ],
+        "p1_worst_case_win_rate": 0.4,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 18,
+        "blue_wins": 32,
+        "red_win_rate": 0.36,
+        "blue_win_rate": 0.64,
+        "red_win_rate_95pct_wilson": [
+          0.24138749651846741,
+          0.49858983123887307
+        ],
+        "p1_worst_case_win_rate": 0.36,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.36,
+      "blue_win_rate": 0.64,
+      "p1_worst_case_win_rate": 0.36,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        1,
+        0
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        10,
+        0
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 9,
+        "blue_wins": 11,
+        "red_win_rate": 0.45,
+        "blue_win_rate": 0.55,
+        "red_win_rate_95pct_wilson": [
+          0.2581978582556243,
+          0.6579146575496577
+        ],
+        "p1_worst_case_win_rate": 0.45,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 22,
+        "blue_wins": 28,
+        "red_win_rate": 0.44,
+        "blue_win_rate": 0.56,
+        "red_win_rate_95pct_wilson": [
+          0.3116219921125717,
+          0.5769397197834315
+        ],
+        "p1_worst_case_win_rate": 0.44,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.44,
+      "blue_win_rate": 0.56,
+      "p1_worst_case_win_rate": 0.44,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        0,
+        10
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        10,
+        1
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 6,
+        "blue_wins": 14,
+        "red_win_rate": 0.3,
+        "blue_win_rate": 0.7,
+        "red_win_rate_95pct_wilson": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "p1_worst_case_win_rate": 0.3,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.3,
+      "blue_win_rate": 0.7,
+      "p1_worst_case_win_rate": 0.3,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        9
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        10,
+        2
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 5,
+        "blue_wins": 15,
+        "red_win_rate": 0.25,
+        "blue_win_rate": 0.75,
+        "red_win_rate_95pct_wilson": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "p1_worst_case_win_rate": 0.25,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.25,
+      "blue_win_rate": 0.75,
+      "p1_worst_case_win_rate": 0.25,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        8
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        10,
+        3
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        7
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        10,
+        4
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 3,
+        "blue_wins": 17,
+        "red_win_rate": 0.15,
+        "blue_win_rate": 0.85,
+        "red_win_rate_95pct_wilson": [
+          0.052368745896216595,
+          0.36041886474075696
+        ],
+        "p1_worst_case_win_rate": 0.15,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.15,
+      "blue_win_rate": 0.85,
+      "p1_worst_case_win_rate": 0.15,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        6
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        10,
+        5
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 8,
+        "blue_wins": 42,
+        "red_win_rate": 0.16,
+        "blue_win_rate": 0.84,
+        "red_win_rate_95pct_wilson": [
+          0.08337420678033404,
+          0.2851421606303499
+        ],
+        "p1_worst_case_win_rate": 0.16,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.16,
+      "blue_win_rate": 0.84,
+      "p1_worst_case_win_rate": 0.16,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        0,
+        5
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        10,
+        6
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 14,
+        "blue_wins": 36,
+        "red_win_rate": 0.28,
+        "blue_win_rate": 0.72,
+        "red_win_rate_95pct_wilson": [
+          0.17474170665911232,
+          0.4166512369595657
+        ],
+        "p1_worst_case_win_rate": 0.28,
+        "swap_uncertain": false
+      },
+      "red_win_rate": 0.28,
+      "blue_win_rate": 0.72,
+      "p1_worst_case_win_rate": 0.28,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "refinement",
+      "evaluated_move": [
+        0,
+        4
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        10,
+        7
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 6,
+        "blue_wins": 14,
+        "red_win_rate": 0.3,
+        "blue_win_rate": 0.7,
+        "red_win_rate_95pct_wilson": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "p1_worst_case_win_rate": 0.3,
+        "swap_uncertain": true
+      },
+      "refinement": null,
+      "red_win_rate": 0.3,
+      "blue_win_rate": 0.7,
+      "p1_worst_case_win_rate": 0.3,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        3
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        10,
+        8
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 2,
+        "blue_wins": 18,
+        "red_win_rate": 0.1,
+        "blue_win_rate": 0.9,
+        "red_win_rate_95pct_wilson": [
+          0.027866481213768224,
+          0.3010336452284873
+        ],
+        "p1_worst_case_win_rate": 0.1,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.1,
+      "blue_win_rate": 0.9,
+      "p1_worst_case_win_rate": 0.1,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        2
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        10,
+        9
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 4,
+        "blue_wins": 16,
+        "red_win_rate": 0.2,
+        "blue_win_rate": 0.8,
+        "red_win_rate_95pct_wilson": [
+          0.08065766257979806,
+          0.41601743225189364
+        ],
+        "p1_worst_case_win_rate": 0.2,
+        "swap_uncertain": false
+      },
+      "refinement": null,
+      "red_win_rate": 0.2,
+      "blue_win_rate": 0.8,
+      "p1_worst_case_win_rate": 0.2,
+      "should_swap": false,
+      "swap_uncertain": false,
+      "source": "screening",
+      "evaluated_move": [
+        0,
+        1
+      ],
+      "mirrored": true
+    },
+    {
+      "move": [
+        10,
+        10
+      ],
+      "screening": {
+        "games": 20,
+        "simulations": 200,
+        "red_wins": 7,
+        "blue_wins": 13,
+        "red_win_rate": 0.35,
+        "blue_win_rate": 0.65,
+        "red_win_rate_95pct_wilson": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "p1_worst_case_win_rate": 0.35,
+        "swap_uncertain": true
+      },
+      "refinement": {
+        "games": 50,
+        "simulations": 600,
+        "red_wins": 19,
+        "blue_wins": 31,
+        "red_win_rate": 0.38,
+        "blue_win_rate": 0.62,
+        "red_win_rate_95pct_wilson": [
+          0.25862789310193596,
+          0.5184955306900703
+        ],
+        "p1_worst_case_win_rate": 0.38,
+        "swap_uncertain": true
+      },
+      "red_win_rate": 0.38,
+      "blue_win_rate": 0.62,
+      "p1_worst_case_win_rate": 0.38,
+      "should_swap": false,
+      "swap_uncertain": true,
+      "source": "refinement",
+      "evaluated_move": [
+        0,
+        0
+      ],
+      "mirrored": true
+    }
+  ],
+  "config": {
+    "weights_sha256": "2f2f199c40a00ddc58015cf4a85eb9134d02f06d44edc87c9baacc193c657efe",
+    "size": 11,
+    "seed": 42001,
+    "early_sample_moves": 6,
+    "symmetry": "rotation180",
+    "unique_positions": 61,
+    "screen_games": 20,
+    "screen_sims": 200,
+    "refine_games": 50,
+    "refine_sims": 600,
+    "refine_positions": 15,
+    "device": "cpu",
+    "parallel": 16,
+    "threads": 4
+  },
+  "unique_positions_evaluated": 61,
+  "actual_games_played": 1970,
+  "refinement_complete": true
+}
