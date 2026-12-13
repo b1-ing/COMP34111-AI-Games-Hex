@@ -9,7 +9,7 @@
   "dirichlet_alpha": 0.1,
   "dirichlet_frac": 0.25,
   "temp_moves": 12,
-  "rounds": 3000,
+  "rounds": 4000,
   "games_per_round": 256,
   "games_in_parallel": 64,
   "buffer_positions": 500000,
@@ -23,7 +23,7 @@
   "arena_games": 50,
   "num_workers": 10,
   "full_sims": 600,
-  "fast_sims": 100,
+  "fast_sims": 64,
   "full_prob": 0.25,
   "random_open_prob": 0.5
 }
