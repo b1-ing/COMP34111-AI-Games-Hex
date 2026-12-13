@@ -211,19 +211,12 @@ def run_mcts(cfg, game, nnet, training=False):
     return action, root
 
 
-def run_mcts_batched(cfg, game, nnet, batch_size=16):
-    global inference_time, inference_calls
-
-    # Reset timing counters for each move
-    inference_time = 0.0
-    inference_calls = 0
-
-    mcts_start = perf_counter()
-
-    root = Node(0)
-    evaluate(root, game, nnet)
-
-    done = 0
+def run_mcts_batched(cfg, game, nnet, batch_size=16, root=None):
+    if root is None:
+        root = Node(0)
+    if not root.expanded():
+        evaluate(root, game, nnet)
+    done = sum(child.visit_count for child in root.children.values())
 
     while done < cfg.num_simulations:
         paths, leaves, games = [], [], []
