@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from agents.Group004.timing_profiler import profile_move
 
 from agents.Group004.game_state import Hex
-from agents.Group004.net import HexNet
+from agents.Group004.net import HexNet, fold_bn
 from agents.Group004.inference import (
     predict_batch,
     get_opening_move,
@@ -51,6 +51,7 @@ class HexZeroAgent(AgentBase):
         self.nnet = HexNet(**ckpt["config"])
         self.nnet.load_state_dict(ckpt["net"])
         self.nnet.eval()
+        fold_bn(self.nnet)
         self.cfg = SimpleNamespace(num_simulations=SIMS)
         self.reply_tree=None
 
