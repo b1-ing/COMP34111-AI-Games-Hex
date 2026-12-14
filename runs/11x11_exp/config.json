@@ -8,15 +8,15 @@
   "c_puct": 1.25,
   "dirichlet_alpha": 0.1,
   "dirichlet_frac": 0.25,
-  "temp_moves": 12,
+  "temp_moves": 8,
   "rounds": 4000,
-  "games_per_round": 256,
+  "games_per_round": 640,
   "games_in_parallel": 64,
   "buffer_positions": 500000,
   "min_buffer": 20000,
   "batch_size": 256,
-  "train_steps": 120,
-  "lr": 0.0003,
+  "train_steps": 300,
+  "lr": 0.0001,
   "weight_decay": 0.0001,
   "eval_every": 10,
   "promote_threshold": 0.55,
@@ -25,5 +25,7 @@
   "full_sims": 600,
   "fast_sims": 64,
   "full_prob": 0.25,
-  "random_open_prob": 0.5
+  "random_open_prob": 0.1,
+  "cpp_selfplay": true,
+  "leaves_per_game": 4
 }
