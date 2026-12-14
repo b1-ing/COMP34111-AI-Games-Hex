@@ -66,6 +66,24 @@ void MCTS::reset(const Hex& game) {
     root_pending_ = false;
 }
 
+// Keep the branch for a move actually played. No pending paths may point into it.
+bool MCTS::advance(int row, int col) {
+    if (!pending_.empty()) throw std::logic_error("backup() before advancing");
+    if (!game_.is_valid_move(row, col)) return false;
+    const int action = row * SIZE + col;
+    for (Node& child : root_.children) {
+        if (child.action != action) continue;
+        game_.make_move(row, col);
+        // Detach before replacing the parent that owns this child.
+        Node next_root = std::move(child);
+        root_ = std::move(next_root);
+        done_ = 0;
+        for (const Node& reply : root_.children) done_ += reply.visit_count;
+        return true;
+    }
+    return false;
+}
+
 //python equivalent is in run_mcts_batched
 int MCTS::select_leaves(int batch_size, int num_simulations) {
     if (!pending_.empty()) throw std::logic_error("backup() the previous batch first");

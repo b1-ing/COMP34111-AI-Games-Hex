@@ -39,6 +39,7 @@ namespace hex {
             explicit MCTS(Config cfg = Config());
 
             void reset(const Hex& game);
+            bool advance(int row, int col);
             int  select_leaves(int batch_size, int num_simulations);
             void backup(const float* policies, const float* values, int n);
 

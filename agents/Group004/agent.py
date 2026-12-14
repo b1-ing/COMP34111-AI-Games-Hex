@@ -18,7 +18,7 @@ from agents.Group004.inference import (
     should_swap_opening
 )
 from agents.Group004.mcts_new import run_mcts
-from agents.Group004.mcts_fast import run_mcts_batched
+from agents.Group004.mcts_fast import advance_tree, run_mcts_batched
 from agents.Group004.tactics import tactical_move
 
 WEIGHTS = os.path.join(os.path.dirname(__file__), "weights", "best.pt")
@@ -76,16 +76,9 @@ class HexZeroAgent(AgentBase):
             return Move(*quick)
 
         # Normal MCTS search
-        root=None
-        if previous_tree is not None:
-            # if not none, we will resuse the search tree.
-            root=previous_tree.children.get(opp)
-
+        root = advance_tree(previous_tree, opp)
         action, root = run_mcts_batched(self.cfg, game, self.nnet, batch_size=16, root=root)
-        
-        self.reply_tree=root.children.get(action)
-        # save the MCTS search tree.
-        self.reply_tree=root.children[action]
+        self.reply_tree = advance_tree(root, action)
 
         return Move(*action)
 

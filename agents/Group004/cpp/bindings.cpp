@@ -54,6 +54,8 @@ PYBIND11_MODULE(hexmcts, m) {
                 t.reset(hex::Hex::from_board(board_ptr(board), current_player));
             }, py::arg("board"), py::arg("current_player"))
 
+        .def("advance", &hex::MCTS::advance, py::arg("row"), py::arg("col"))
+
         .def("select_leaves", [](hex::MCTS& t, int batch_size, int num_simulations) {
                 int n;
                 {
