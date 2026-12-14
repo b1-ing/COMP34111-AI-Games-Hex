@@ -80,6 +80,12 @@ PYBIND11_MODULE(hexmcts, m) {
 
         .def_property_readonly("simulations_done", &hex::MCTS::simulations_done)
 
+        .def("add_root_noise", [](hex::MCTS& t, const FloatArray& noise, double frac) {
+                 if (noise.ndim() != 1 || noise.shape(0) != hex::CELLS)
+                     throw std::invalid_argument("noise must have shape (121,)");
+                 return t.add_root_noise(noise.data(), frac);
+             }, py::arg("noise"), py::arg("frac"))
+
         .def("best_action", [](const hex::MCTS& t) {
                  const int a = t.best_action();
                  return py::make_tuple(a / hex::SIZE, a % hex::SIZE);

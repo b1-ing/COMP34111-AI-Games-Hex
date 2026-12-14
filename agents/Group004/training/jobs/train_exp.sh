@@ -14,6 +14,8 @@ OUT=$REPO/runs/hex_train_exp
 cd $REPO
 mkdir -p $OUT
 source agents/Group004/training/jobs/env_gpu.sh
+bash agents/Group004/build.sh >> $OUT/train.log 2>&1 || { echo "build.sh failed" | tee -a $OUT/train.log; exit 1; }
+python -c "from agents.Group004 import hexmcts; print('hexmcts ok')" >> $OUT/train.log 2>&1 || { echo "hexmcts import failed" | tee -a $OUT/train.log; exit 1; }
 source agents/Group004/training/jobs/memlog.sh
 memlog $OUT/mem.log
 nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used --format=csv,noheader -l 60 >> $OUT/gpu.csv &

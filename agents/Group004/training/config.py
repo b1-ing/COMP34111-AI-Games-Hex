@@ -46,6 +46,9 @@ class HexConfig(object):
     full_prob: float = 0.25  # fraction of moves that get a full search
     random_open_prob: float = 0.5
 
+    cpp_selfplay: bool = False  # use the C++ search in self-play (needs hexmcts built)
+    leaves_per_game: int = 1
+
     @property
     def run_dir(self) -> Path:
         return Path("runs") / self.name
@@ -67,5 +70,5 @@ CONFIGS = {
                    min_buffer=5_000),
     "11x11_main": BASE,
 
-    "11x11_exp": replace(BASE, name="11x11_exp", games_per_round=256, games_in_parallel=64, fast_sims=64, lr=3e-4, blocks=10, train_steps=120),
+    "11x11_exp": replace(BASE, name="11x11_exp", games_per_round=640, games_in_parallel=64, fast_sims=64, lr=1e-4, blocks=10, train_steps=300, random_open_prob=0.1, temp_moves=8, cpp_selfplay=True, leaves_per_game=4),
 }

@@ -42,7 +42,7 @@ namespace hex {
             bool advance(int row, int col);
             int  select_leaves(int batch_size, int num_simulations);
             void backup(const float* policies, const float* values, int n);
-
+            bool add_root_noise(const float* noise, double frac);
             int  best_action() const;
             std::vector<int> visit_counts() const;
             int  simulations_done() const { return done_; }

@@ -143,6 +143,15 @@ void MCTS::backup(const float* policies, const float* values, int n) {
     pending_.clear();
 }
 
+//add_exploration_noise from mcts_new, for a root that may have been reused via advance()
+bool MCTS::add_root_noise(const float* noise, double frac) {
+    if (!root_.expanded()) return false;
+    for (Node& child : root_.children)
+        child.prior = child.prior * (1 - frac) + noise[child.action] * frac;
+    return true;
+}
+
+
 //select_action with training=false
 int MCTS::best_action() const {
     if (!root_.expanded()) throw std::logic_error("root not expanded");
