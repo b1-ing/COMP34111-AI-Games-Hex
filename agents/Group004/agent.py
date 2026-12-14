@@ -89,13 +89,14 @@ class HexZeroAgent(AgentBase):
 
             return Move(*action)
 
-        except Exception:
-            import traceback, sys
-            traceback.print_exc(file=sys.stderr)
-            for row in board.tiles:
-                for tile in row:
-                    if tile.colour is None:
-                        return Move(tile.x, tile.y)
+        # need to uncomment for submission
+        # except Exception:
+        #     import traceback, sys
+        #     traceback.print_exc(file=sys.stderr)
+        #     for row in board.tiles:
+        #         for tile in row:
+        #             if tile.colour is None:
+        #                 return Move(tile.x, tile.y)
 
                 
     def convert_board(self, board):
