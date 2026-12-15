@@ -1,0 +1,11 @@
+game,seed,opening,swapped,book_final_colour,outcome,log_file
+1,20261215,"(2, 7)",True,BLUE,WIN,game_01_win_rate_red.log
+6,20261217,"(5, 0)",True,BLUE,LOSS,game_06_win_rate_red.log
+9,20261219,"(3, 1)",True,BLUE,WIN,game_09_win_rate_red.log
+14,20261221,"(5, 0)",True,BLUE,LOSS,game_14_win_rate_red.log
+17,20261223,"(3, 1)",True,BLUE,WIN,game_17_win_rate_red.log
+22,20261225,"(0, 10)",True,BLUE,LOSS,game_22_win_rate_red.log
+25,20261227,"(5, 0)",True,BLUE,LOSS,game_25_win_rate_red.log
+30,20261229,"(2, 4)",True,BLUE,LOSS,game_30_win_rate_red.log
+33,20261231,"(2, 7)",True,BLUE,WIN,game_33_win_rate_red.log
+38,20261233,"(5, 0)",True,BLUE,LOSS,game_38_win_rate_red.log
