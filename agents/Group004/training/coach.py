@@ -51,7 +51,7 @@ def restore(trainer, buffer, cfg, rng):
 
 def maybe_promote(trainer, cfg, rnd):
     """For now: always promote (no arena gate). Replace with an arena check once arena.py exists."""
-    target = AGENT_WEIGHTS if cfg.size == 11 else cfg.run_dir / "best_weights.pt"
+    target = cfg.run_dir / "best_weights.pt"
     trainer.export_weights(str(target))
     trainer.save_checkpoint(cfg.run_dir, "best.pt")
     print(f"round {rnd}: promoted latest net to {target}", flush=True)
