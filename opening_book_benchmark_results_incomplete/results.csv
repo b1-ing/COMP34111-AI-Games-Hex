@@ -1,8 +1,0 @@
-game,win_rate_starting_colour,red_agent,blue_agent,winner,duration_seconds,return_code,log_file
-1,RED,Group004WinRateBook,Group004OriginalBook,win_rate,126.14,0,game_01.log
-2,BLUE,Group004OriginalBook,Group004WinRateBook,win_rate,61.15,0,game_02.log
-3,RED,Group004WinRateBook,Group004OriginalBook,original,131.8,0,game_03.log
-4,BLUE,Group004OriginalBook,Group004WinRateBook,win_rate,104.13,0,game_04.log
-5,RED,Group004WinRateBook,Group004OriginalBook,original,159.66,0,game_05.log
-6,BLUE,Group004OriginalBook,Group004WinRateBook,original,113.09,0,game_06.log
-7,RED,Group004WinRateBook,Group004OriginalBook,original,189.7,0,game_07.log

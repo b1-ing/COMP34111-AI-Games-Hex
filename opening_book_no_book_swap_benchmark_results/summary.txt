@@ -1,0 +1,57 @@
+OPENING BOOK VS NO BOOK BENCHMARK
+============================================================
+Games attempted: 40/40
+Baseline: normal tactical search/MCTS from turn 1; live NN swap decision.
+No-book swap threshold (Blue value): 0.0
+
+=== WIN_RATE BOOK VS NO BOOK ===
+--- RED ---
+Valid games: 10
+Book wins: 4
+No-book wins: 6
+Unresolved games: 0
+Book win rate: 40.0%
+No-book win rate: 60.0%
+
+--- BLUE ---
+Valid games: 10
+Book wins: 10
+No-book wins: 0
+Unresolved games: 0
+Book win rate: 100.0%
+No-book win rate: 0.0%
+
+--- OVERALL ---
+Valid games: 20
+Book wins: 14
+No-book wins: 6
+Unresolved games: 0
+Book win rate: 70.0%
+No-book win rate: 30.0%
+
+=== ORIGINAL BOOK VS NO BOOK ===
+--- RED ---
+Valid games: 10
+Book wins: 0
+No-book wins: 10
+Unresolved games: 0
+Book win rate: 0.0%
+No-book win rate: 100.0%
+
+--- BLUE ---
+Valid games: 10
+Book wins: 10
+No-book wins: 0
+Unresolved games: 0
+Book win rate: 100.0%
+No-book win rate: 0.0%
+
+--- OVERALL ---
+Valid games: 20
+Book wins: 10
+No-book wins: 10
+Unresolved games: 0
+Book win rate: 50.0%
+No-book win rate: 50.0%
+
+Total execution time: 20.26 minutes
