@@ -1,1 +1,2 @@
 2026-12-15 00:15:49 job 26478066 on node884.csf3.man.alces.network cpus=12 NVIDIA L40S
+[2026-12-15T12:00:19.345] error: *** JOB 26478066 ON node884 CANCELLED AT 2026-12-15T12:00:19 DUE to SIGNAL Terminated ***
