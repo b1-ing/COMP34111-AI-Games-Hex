@@ -9,7 +9,7 @@
   "dirichlet_alpha": 0.1,
   "dirichlet_frac": 0.25,
   "temp_moves": 8,
-  "rounds": 5000,
+  "rounds": 7000,
   "games_per_round": 640,
   "games_in_parallel": 128,
   "buffer_positions": 500000,
