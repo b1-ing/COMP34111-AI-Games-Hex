@@ -167,3 +167,4 @@ runs/**/buffer.npz.tmp.npz
 runs/**/round_*.pt
 !runs/**/round_??49.pt
 !runs/**/round_??99.pt
+!runs/**/round_0000.pt
