@@ -70,5 +70,5 @@ CONFIGS = {
                    min_buffer=5_000),
     "11x11_main": BASE,
 
-    "11x11_exp": replace(BASE, name="11x11_exp", games_per_round=640, games_in_parallel=64, fast_sims=64, lr=1e-4, blocks=10, train_steps=300, random_open_prob=0.1, temp_moves=8, cpp_selfplay=True, leaves_per_game=4),
+    "11x11_exp": replace(BASE, name="11x11_exp", games_per_round=640, games_in_parallel=64, fast_sims=64, lr=3e-5, blocks=10, train_steps=300, random_open_prob=0.1, temp_moves=8, cpp_selfplay=True, leaves_per_game=4),
 }
