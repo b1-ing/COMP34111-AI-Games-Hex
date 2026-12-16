@@ -29,7 +29,7 @@ ENABLE_TIMING = True
 # 'OFF' No profiling
 PROFILING_MODE = "OFF"
 
-SIMS = 600
+SIMS = 500
 
 class HexZeroAgent(AgentBase):
     """This class describes the default Hex agent. It will randomly send a
