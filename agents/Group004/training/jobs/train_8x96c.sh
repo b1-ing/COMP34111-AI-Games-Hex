@@ -5,7 +5,7 @@
 #SBATCH -n 1
 #SBATCH -c 12
 #SBATCH --mem=32G
-#SBATCH -t 0-12
+#SBATCH -t 0-16
 #SBATCH --output=/mnt/iusers01/fse-ugpgt01/compsci01/x77599jl/COMP34111-AI-Games-Hex/runs/hex_train_8x96/slurm_%j.out
 # 10-block net grown from the 6-block 11x11_main run (see grow_net.py in the repo root).
 # Resubmit this same script to continue; the grow step only runs the first time.
