@@ -59,38 +59,38 @@ class HexZeroAgent(AgentBase):
     def make_move(self, turn: int, board: Board, opp_move: Move | None) -> Move:
         previous_tree=self.reply_tree
         self.reply_tree=None
-        # try:
+        try:
             # P1: Select a precomputed opening move
-        if turn == 1:
-            return Move(*get_opening_move())
+            if turn == 1:
+                return Move(*get_opening_move())
 
-        game = self.convert_board(board)
+            game = self.convert_board(board)
 
-        # P2: Use the precomputed swap strategy
-        if turn == 2:
-            if should_swap_opening(game):
-                return Move(-1, -1)
+            # P2: Use the precomputed swap strategy
+            if turn == 2:
+                if should_swap_opening(game):
+                    return Move(-1, -1)
 
-        opp = (opp_move.x, opp_move.y) if opp_move is not None and opp_move.x >= 0 else None
-        quick = tactical_move(game, opp)
-        if quick is not None:
-            return Move(*quick)
+            opp = (opp_move.x, opp_move.y) if opp_move is not None and opp_move.x >= 0 else None
+            quick = tactical_move(game, opp)
+            if quick is not None:
+                return Move(*quick)
 
-        # Normal MCTS search
-        root = advance_tree(previous_tree, opp)
-        action, root = run_mcts_batched(self.cfg, game, self.nnet, batch_size=16, root=root)
-        self.reply_tree = advance_tree(root, action)
+            # Normal MCTS search
+            root = advance_tree(previous_tree, opp)
+            action, root = run_mcts_batched(self.cfg, game, self.nnet, batch_size=16, root=root)
+            self.reply_tree = advance_tree(root, action)
 
-        return Move(*action)
+            return Move(*action)
 
         # need to uncomment for submission
-        # except Exception:
-        #     import traceback, sys
-        #     traceback.print_exc(file=sys.stderr)
-        #     for row in board.tiles:
-        #         for tile in row:
-        #             if tile.colour is None:
-        #                 return Move(tile.x, tile.y)
+        except Exception:
+            import traceback, sys
+            traceback.print_exc(file=sys.stderr)
+            for row in board.tiles:
+                for tile in row:
+                    if tile.colour is None:
+                        return Move(tile.x, tile.y)
 
                 
     def convert_board(self, board):

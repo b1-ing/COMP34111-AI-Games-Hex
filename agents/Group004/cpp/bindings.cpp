@@ -48,7 +48,7 @@ PYBIND11_MODULE(hexmcts, m) {
         .def(py::init([](double c_base, double c_init, double virtual_loss) {
                 return hex::MCTS(hex::Config{c_base, c_init, virtual_loss});
                 }),
-            py::arg("c_base") = 19652.0, py::arg("c_init") = 1.25, py::arg("virtual_loss") = 1.0)
+            py::arg("c_base") = 19652.0, py::arg("c_init") = 2.50, py::arg("virtual_loss") = 1.0)
 
         .def("reset", [](hex::MCTS& t, const Int8Array& board, int current_player) {
                 t.reset(hex::Hex::from_board(board_ptr(board), current_player));
