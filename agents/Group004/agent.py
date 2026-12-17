@@ -8,7 +8,6 @@ from src.Move import Move
 import torch
 import os
 from types import SimpleNamespace
-from agents.Group004.timing_profiler import profile_move
 
 from agents.Group004.game_state import Hex
 from agents.Group004.net import HexNet, fold_bn
@@ -22,12 +21,6 @@ from agents.Group004.mcts_fast import advance_tree, run_mcts_batched
 from agents.Group004.tactics import tactical_move
 
 WEIGHTS = os.path.join(os.path.dirname(__file__), "weights", "best.pt")
-ENABLE_TIMING = True
-
-# chose between 'FULL'(Deterministic profiling of individual function calls - high overhead)
-# 'TIMING' ( Lightweight component-level timing for main function calls we want to be monitored with minimal overhead)
-# 'OFF' No profiling
-PROFILING_MODE = "OFF"
 
 SIMS = 300
 
@@ -55,7 +48,7 @@ class HexZeroAgent(AgentBase):
         self.cfg = SimpleNamespace(num_simulations=SIMS)
         self.reply_tree=None
 
-    @profile_move(mode=PROFILING_MODE if ENABLE_TIMING else "OFF")
+
     def make_move(self, turn: int, board: Board, opp_move: Move | None) -> Move:
         previous_tree=self.reply_tree
         self.reply_tree=None

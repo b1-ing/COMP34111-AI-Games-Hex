@@ -70,73 +70,6 @@ For TALIN!!!
 
 Called by MCTS to evaluate a batch of unexplored leaf game states
 using the trained neural network.
-
-MCTS should collect non-terminal leaf states and pass them as a
-list of Hex objects, along with the neural network (nnet).
-
-The inference engine:
-    1. Converts each game board into a NumPy array.
-    2. Encodes each board into three channels:
-       - Channel 1: Current player's pieces (1 = occupied, 0 = otherwise).
-       - Channel 2: Opponent's pieces (1 = occupied, 0 = otherwise).
-       - Channel 3: Board boundaries (1 = interior, 0 = edge cells).
-    3. Transposes Blue's board so the neural network always
-       evaluates positions from a top-to-bottom perspective.
-    4. Combines the encoded boards into a single batch.
-    5. Converts the batch into PyTorch tensors and transfers
-       it to the neural network's device (CPU or GPU).
-    6. Runs one neural network forward pass using inference mode.
-    7. Masks illegal moves and applies softmax to obtain probabilities.
-    8. Transposes Blue's policy predictions back to the original
-       board coordinates before returning them.
-
-Args:
-    games: A list of non-terminal Hex game states to evaluate.
-           Each state contains the board and current player.
-
-    nnet: The neural network instance used for inference.
-          The network should already have its weights loaded.
-
-Returns:
-    policies: NumPy array of shape (B, 121), dtype float32.
-              Each row contains the predicted probabilities
-              for all 121 possible board positions.
-
-              Illegal moves have probability 0.
-              Probabilities correspond to the original board coordinates.
-
-              To access the probability of a move at (row, col):
-
-                  policies[i][row * 11 + col]
-
-    values: NumPy array of shape (B,), normally dtype float32.
-            Each value estimates how favourable the position is
-            for the current player:
-
-                +1 = predicted win
-                 0 = neutral position
-                -1 = predicted loss
-
-B represents the number of game states in the batch.
-The predictions are returned in the same order as the input states.
-
-MCTS should:
-    1. Collect unexplored, non-terminal leaf states.
-    2. Call predict_batch(games, nnet).
-    3. Use policies[i] as prior probabilities to guide exploration
-       of possible moves from state i.
-    4. Use values[i] to backpropagate the estimated outcome
-       through the search tree, accounting for alternating
-       player perspectives.
-
-Terminal states should not be passed to this function.
-MCTS should use the actual game result instead.
-
-The swap action is not included in the 121 policy outputs.
-MCTS or the agent must handle swapping separately.
-
-This function does not train the neural network, update its
-weights, run MCTS simulations or select the final move.
 """
     if not games:
         return np.empty((0, nnet.n * nnet.n), dtype=np.float32), np.empty((0,), dtype=np.float32)
@@ -145,10 +78,6 @@ weights, run MCTS simulations or select the final move.
 
     return predict_arrays(boards, players, nnet)
 
-
-
-
-# for gpu-friendly batch prediction for training
 
 def predict_arrays(boards, players, nnet):
 
@@ -183,8 +112,6 @@ def predict_arrays(boards, players, nnet):
     policies[blue] = policies[blue].transpose(0, 2, 1)
 
     return policies.reshape(-1, n*n), values
-
-
 
 
 

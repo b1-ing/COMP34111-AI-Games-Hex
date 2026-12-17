@@ -25,25 +25,6 @@ PYBIND11_MODULE(hexmcts, m) {
     m.attr("RED")   = hex::RED;
     m.attr("BLUE")  = hex::BLUE;
 
-    //CLASS FOR TESTING - TODO REMOVE FOR SUBMISSION
-    py::class_<hex::Hex>(m, "Hex")
-        .def(py::init<>())
-        .def_static("from_board", [](const Int8Array& board, int current_player) {
-            return hex::Hex::from_board(board_ptr(board), current_player);
-            }, py::arg("board"), py::arg("current_player"))
-            .def("make_move", [](hex::Hex& g, int r, int c) { g.make_move(r, c); })
-        
-        .def("is_valid_move", &hex::Hex::is_valid_move)
-        .def("clone", [](const hex::Hex& g) { return hex::Hex(g); })
-        .def_readwrite("current_player", &hex::Hex::current_player)
-        .def_readonly("winner", &hex::Hex::winner)
-        .def_readonly("number_of_moves", &hex::Hex::number_of_moves)
-        .def_property_readonly("board", [](const hex::Hex& g) {
-            Int8Array a({hex::SIZE, hex::SIZE});
-            std::copy(g.board.begin(), g.board.end(), a.mutable_data());
-            return a;
-        });
-
     py::class_<hex::MCTS>(m, "MCTS")
         .def(py::init([](double c_base, double c_init, double virtual_loss) {
                 return hex::MCTS(hex::Config{c_base, c_init, virtual_loss});
