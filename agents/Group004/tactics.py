@@ -105,8 +105,8 @@ def tactical_move(game, opp_cell):
 
 def double_threat(game):
     # this function tries to set up a forced win.
-    # suppose P1 plays A now, and can win in next move with B or C either. We want to find move A in this funciton
-    # function only runs if there is NO immediate win. if there is an immediate win, that move is played as logic is handled in winning_move.
+    # if P1 plays A now, and can win in next move with B or C either. We want to find move A in this funciton
+    # function only runs if there is no immediate win. 
     #
     # Playing A merges A with its neighbouring groups into one group that reaches exactly
     # the edges A's own flags say. Only empty cells next to that group change their flags,
