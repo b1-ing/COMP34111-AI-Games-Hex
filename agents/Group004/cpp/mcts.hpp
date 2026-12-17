@@ -40,6 +40,7 @@ namespace hex {
         public:
             explicit MCTS(Config cfg = Config());
             int root_proven() const { return root_.proven; }
+            double root_q() const { return -root_.q(); }
             void reset(const Hex& game);
             bool advance(int row, int col);
             int  select_leaves(int batch_size, int num_simulations);

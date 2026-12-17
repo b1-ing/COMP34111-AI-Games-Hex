@@ -29,7 +29,13 @@ ENABLE_TIMING = True
 # 'OFF' No profiling
 PROFILING_MODE = "OFF"
 
-SIMS = 500
+SIM_SCHEDULE = dict(
+    early_max_stones=20,  early_sims=128,
+    late_min_stones=50,   mid_sims=250,  late_sims=64,
+    decided_q=0.9,        decided_sims=64,
+    swing_q=0.3,          swing_mult=2.0,
+    max_sims=400,           min_reuse_visits=32,
+)
 
 class HexZeroAgent(AgentBase):
     """This class describes the default Hex agent. It will randomly send a
@@ -52,8 +58,11 @@ class HexZeroAgent(AgentBase):
         self.nnet.load_state_dict(ckpt["net"])
         self.nnet.eval()
         fold_bn(self.nnet)
-        self.cfg = SimpleNamespace(num_simulations=SIMS)
+        self.cfg = SimpleNamespace(num_simulations=SIM_SCHEDULE["mid_sims"])
+        self.prev_q = None
         self.reply_tree=None
+
+    
 
     @profile_move(mode=PROFILING_MODE if ENABLE_TIMING else "OFF")
     def make_move(self, turn: int, board: Board, opp_move: Move | None) -> Move:
@@ -78,7 +87,15 @@ class HexZeroAgent(AgentBase):
 
         # Normal MCTS search
         root = advance_tree(previous_tree, opp)
+        stones = sum(t.colour is not None for row in board.tiles for t in row)
+
+        q_now = None
+        if root is not None and getattr(root, "simulations_done", 0) >= SIM_SCHEDULE["min_reuse_visits"]:
+            q_now = root.root_q
+
+        self.cfg.num_simulations = self.pick_sims(stones, q_now, self.prev_q)
         action, root = run_mcts_batched(self.cfg, game, self.nnet, batch_size=16, root=root)
+        self.prev_q = getattr(root, "root_q", None)
         self.reply_tree = advance_tree(root, action)
 
         return Move(*action)
@@ -91,8 +108,17 @@ class HexZeroAgent(AgentBase):
         #         for tile in row:
         #             if tile.colour is None:
         #                 return Move(tile.x, tile.y)
-
-                
+    @staticmethod 
+    def pick_sims(stones, root_q=None, prev_q=None, s=SIM_SCHEDULE):
+            if stones < s["early_max_stones"]:   n = s["early_sims"]
+            elif stones >= s["late_min_stones"]: n = s["late_sims"]
+            else:                                n = s["mid_sims"]
+            if root_q is not None and abs(root_q) > s["decided_q"]:
+                n = min(n, s["decided_sims"])
+            if root_q is not None and prev_q is not None and abs(root_q - prev_q) > s["swing_q"]:
+                n = int(n * s["swing_mult"])
+            return min(n, s["max_sims"]) 
+    
     def convert_board(self, board):
         game = Hex()
 
