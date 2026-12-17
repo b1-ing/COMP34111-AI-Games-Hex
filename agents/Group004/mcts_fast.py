@@ -27,7 +27,7 @@ def run_mcts_batched(cfg, game, nnet, batch_size=16, root=None):
         tree = hexmcts.MCTS()
         tree.reset(board_array(game.board), colour_id(game.current_player))
 
-    while tree.simulations_done < cfg.num_simulations:           # while done < num_simulations
+    while tree.simulations_done < cfg.num_simulations and not tree.root_proven:           # while done < num_simulations
         boards, players = tree.select_leaves(batch_size, cfg.num_simulations)
         if len(boards) == 0:                                     # if not leaves: continue
             continue

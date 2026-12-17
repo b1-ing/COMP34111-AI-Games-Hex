@@ -40,6 +40,7 @@ namespace hex {
 
             static bool check_valid_cell(int r, int c);
             static Hex from_board(const int8_t* board, int current_player);
+            int count_winning_cells(int8_t colour, int cap = 2, int* first = nullptr);
             bool is_valid_move(int r, int c) const;
             bool detect_winner(int8_t color);
             void make_move(int r, int c);               //contains make_move now

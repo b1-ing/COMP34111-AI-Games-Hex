@@ -18,13 +18,18 @@ double ucb_score(const Config& cfg, const Node& parent, const Node& child) {
 
 Node* select_child(const Config& cfg, Node& node) {
     Node*  best = nullptr;
+    Node*  fallback = nullptr; 
     double best_score = -std::numeric_limits<double>::infinity();
+    double fallback_score = best_score;
     for (Node& child : node.children) {
         const double s = ucb_score(cfg, node, child);
-        if (s > best_score) { best_score = s; best = &child; }
+        if (s > fallback_score) { fallback_score = s; fallback = &child; }
+        if (child.proven != -1 && s > best_score) { best_score = s; best = &child; }
     }
-    return best;
+    return best ? best : fallback;
 }
+
+
 
 void expand(Node& node, const Hex& game, const float* policy) {
     node.to_play = game.current_player;
@@ -38,10 +43,38 @@ void expand(Node& node, const Hex& game, const float* policy) {
                 node.children.emplace_back(policy[r * SIZE + c], r * SIZE + c);
 }
 
-void backpropagate(const std::vector<Node*>& search_path, double value) {
-    for (auto it = search_path.rbegin(); it != search_path.rend(); ++it) {
-        (*it)->value_sum   += value;
-        (*it)->visit_count += 1;
+
+static bool all_children_lost(const Node& node) {
+    for (const Node& child : node.children)
+        if (child.proven != -1) return false;
+    return true;
+}
+
+// void backpropagate(const std::vector<Node*>& search_path, double value) {
+//     for (auto it = search_path.rbegin(); it != search_path.rend(); ++it) {
+//         (*it)->value_sum   += value;
+//         (*it)->visit_count += 1;
+//         value = -value;
+//     }
+// }
+
+void backpropagate(const std::vector<Node*>& search_path, double value, int8_t leaf_label) {
+    bool proving = leaf_label != 0;
+    if (proving) {
+        search_path.back()->proven = leaf_label;
+        value = leaf_label;                      // back up the exact result
+    }
+    for (int i = (int)search_path.size() - 1; i >= 0; --i) {
+        Node* node = search_path[i];
+        node->value_sum   += value;
+        node->visit_count += 1;
+        if (proving && i > 0) {
+            Node* parent = search_path[i - 1];
+            if (parent->proven)  proving = false; 
+            else if (node->proven == +1) parent->proven = -1;
+            else if (node->proven == -1 && all_children_lost(*parent)) parent->proven = +1;
+            else  proving = false;  
+        }
         value = -value;
     }
 }
@@ -94,36 +127,45 @@ int MCTS::select_leaves(int batch_size, int num_simulations) {
         return 1;
     }
 
+    if (root_.proven) return 0;                       // root already solved
+
     const int n = std::min(batch_size, num_simulations - done_);
     for (int i = 0; i < n; ++i) {
+        if (root_.proven) break;                      // solved earlier in this batch
         Node* node = &root_;
         Hex scratch_game = game_;
         std::vector<Node*> search_path{node};
 
-        while (node->expanded()) {
+        while (node->expanded() && !node->proven) {   // stop at solved nodes
             node = select_child(cfg_, *node);
             scratch_game.make_move(node->action / SIZE, node->action % SIZE);
             search_path.push_back(node);
         }
-
         done_ += 1;
 
-        if (scratch_game.winner != EMPTY) {
-            backpropagate(search_path, 1);
+        if (node->proven) { backpropagate(search_path, node->proven, node->proven); continue; }
+        if (scratch_game.winner != EMPTY) { backpropagate(search_path, 1, +1); continue; }
+
+        // leaf check
+        const int8_t me = scratch_game.current_player, opp = opposite(me);
+        if (scratch_game.count_winning_cells(me, 1) > 0) {
+            backpropagate(search_path, -1, -1);       // side to move wins next move
+            continue;
+        }
+        int block = -1;
+        const int threats = scratch_game.count_winning_cells(opp, 2, &block);
+        if (threats >= 2) {
+            backpropagate(search_path, 1, +1);        // two threats, can only block one
             continue;
         }
 
-        if (is_pending(node)) {
-            done_ -= 1;
-            break;
-        }
+        if (is_pending(node)) { done_ -= 1; break; }
 
         apply_virtual_loss(cfg_, search_path, +1);
-        pending_.push_back({std::move(search_path), scratch_game});
+        pending_.push_back({std::move(search_path), scratch_game, threats == 1 ? block : -1});
     }
     return static_cast<int>(pending_.size());
 }
-
 void MCTS::backup(const float* policies, const float* values, int n) {
     if (n != static_cast<int>(pending_.size())) throw std::invalid_argument("batch size mismatch");
 
@@ -137,7 +179,11 @@ void MCTS::backup(const float* policies, const float* values, int n) {
     for (int i = 0; i < n; ++i) {
         Pending& p = pending_[i];
         apply_virtual_loss(cfg_, p.path, -1);
-        expand(*p.path.back(), p.game, policies + static_cast<size_t>(i) * CELLS);
+        Node& leaf = *p.path.back();
+        expand(leaf, p.game, policies + static_cast<size_t>(i) * CELLS);
+        if (p.block >= 0)                            
+            for (Node& child : leaf.children)
+                if (child.action != p.block) child.proven = -1;
         backpropagate(p.path, -static_cast<double>(values[i]));
     }
     pending_.clear();
@@ -155,9 +201,15 @@ bool MCTS::add_root_noise(const float* noise, double frac) {
 //select_action with training=false
 int MCTS::best_action() const {
     if (!root_.expanded()) throw std::logic_error("root not expanded");
-    const Node* best = &root_.children[0];
-    for (const Node& child : root_.children)
-        if (child.visit_count > best->visit_count) best = &child;
+    const Node* best = nullptr;
+    for (const Node& child : root_.children) {
+        if (child.proven == +1) return child.action;          // proven win: play it
+        if (child.proven == -1) continue;                     // refuted: skip
+        if (!best || child.visit_count > best->visit_count) best = &child;
+    }
+    if (!best)                                                // every move loses
+        for (const Node& child : root_.children)
+            if (!best || child.visit_count > best->visit_count) best = &child;
     return best->action;
 }
 

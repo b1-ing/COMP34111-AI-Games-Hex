@@ -228,4 +228,4 @@ def bridge_reply(game, opp_cell):
     replies = {y for y, a, b in candidates if not connected(a, b)}
     if len(replies) == 1:
         return replies.pop()
-    return None`
+    return None

@@ -79,6 +79,7 @@ PYBIND11_MODULE(hexmcts, m) {
              }, py::arg("policies"), py::arg("values"))
 
         .def_property_readonly("simulations_done", &hex::MCTS::simulations_done)
+        .def_property_readonly("root_proven", &hex::MCTS::root_proven)
 
         .def("add_root_noise", [](hex::MCTS& t, const FloatArray& noise, double frac) {
                  if (noise.ndim() != 1 || noise.shape(0) != hex::CELLS)

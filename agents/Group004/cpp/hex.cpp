@@ -47,6 +47,37 @@ namespace hex {
         return board[r * SIZE + c] == EMPTY;
     }
 
+    // Number of empty cells where a stone of `colour` wins at once, counted up to `cap`.
+// If `first` is given, it gets the first such cell (r * SIZE + c), or -1 if none.
+    int Hex::count_winning_cells(int8_t colour, int cap, int* first) {
+    UnionFind& groups = (colour == RED) ? p1_groups : p2_groups;
+    const int root1 = groups.find(UnionFind::EDGE1);
+    const int root2 = groups.find(UnionFind::EDGE2);
+    if (first) *first = -1;
+    int count = 0;
+    for (int r = 0; r < SIZE; ++r) {
+        for (int c = 0; c < SIZE; ++c) {
+            const int cell = r * SIZE + c;
+            if (board[cell] != EMPTY) continue;
+            // RED joins rows 0 and SIZE-1, BLUE joins columns 0 and SIZE-1
+            const int line = (colour == RED) ? r : c;
+            bool edge1 = (line == 0), edge2 = (line == SIZE - 1);
+            for (const auto& off : OFFSETS) {
+                const int nr = r + off[0], nc = c + off[1];
+                if (!check_valid_cell(nr, nc) || board[nr * SIZE + nc] != colour) continue;
+                const int root = groups.find(nr * SIZE + nc);
+                edge1 = edge1 || root == root1;
+                edge2 = edge2 || root == root2;
+            }
+            if (edge1 && edge2) {
+                if (count == 0 && first) *first = cell;
+                if (++count >= cap) return count;
+            }
+        }
+    }
+    return count;
+}
+
     bool Hex::detect_winner(int8_t color) {
         if (color == RED) return p1_groups.is_connected(UnionFind::EDGE1, UnionFind::EDGE2);
         if (color == BLUE) return p2_groups.is_connected(UnionFind::EDGE1, UnionFind::EDGE2);
