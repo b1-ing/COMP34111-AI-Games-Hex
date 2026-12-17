@@ -6,14 +6,6 @@ BRIDGE=[((OFFSETS[i][0] + OFFSETS[(i + 1) % 6][0],
          OFFSETS[i],
          OFFSETS[(i + 1) % 6]) for i in range(6)]
 
-# The functions below give the same answers as playing every move on a cloned game
-# (the old version, kept in test/test_group004_tactics.py as the reference), but read the
-# board once instead of cloning it ~15,000 times per move. On positions from real games
-# (M4 Pro, one core) tactical_move went from 54 ms to 0.3 ms per call.
-#
-# For one colour, every empty cell X gets two flags: does a stone on X reach that colour's
-# first edge, and its second edge? It does if X lies on that edge or touches a friendly
-# group that does. X is a winning move when both flags are set.
 
 
 def empties(game):
@@ -127,9 +119,9 @@ def double_threat(game):
     for a in cells:
         f1, f2, adjacent = reach[a]
         if f1 and f2:
-            # a wins at once: already handled by calling order. extra check if called independently.
+        
             continue
-        count = len(already)  # a is not in it, since a does not win
+        count = len(already)  
         if count >= 2:
             return a
         border = set()  # empty cells next to the group a joins
